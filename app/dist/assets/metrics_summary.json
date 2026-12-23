@@ -1,0 +1,3286 @@
+{
+  "schema_version": "5.0.0",
+  "methodology": "CS-DCC + CV-CBC + Exposure-Bounded Cluster-LTT (3-Stratum Disjoint Cluster Conformal & Certified False-Spend Submodular Triage)",
+  "project": "PawBridge — Zero-Cost AI Rescue Sponsorship & Care-Pool Engine",
+  "fx_rate_myr_per_usd": 4.45,
+  "fx_rate_usd_per_myr": 0.2247191,
+  "datasets": {
+    "adoption_prediction_profiles": 14993,
+    "adoption_unique_rescuers": 5595,
+    "pawpularity_photo_records": 9912
+  },
+  "export_bundle": {
+    "path": "ml/exports/pawbridge_models.json",
+    "size_kb": 426.76,
+    "size_ceiling_kb": 800,
+    "n_demo_benchmarks": 10
+  },
+  "model1_care_risk_and_deficit": {
+    "disjoint_split_protocol": {
+      "outer_validation": "5-Fold GroupKFold(RescuerID) across all 5,595 rescuers (14,993 listings)",
+      "inner_disjoint_partition": "73% G_base (ensemble & candidate calibrators) / 11% G_blend (closed-form 1D convex Brier ERM) / 16% G_cal (strictly untouched 3-Stratum CS-DCC & Cluster-LTT calibration)",
+      "zero_cross_fold_dependence_verified": true
+    },
+    "leakage_ablation": {
+      "n_profiles": 14993,
+      "unique_rescuers": 5595,
+      "top_rescuer_listing_count": 459,
+      "pct_listings_from_repeat_rescuers_ge_5": 52.85,
+      "strict_groupkfold_coldstart_roc_auc_100d": 0.74893,
+      "strict_groupkfold_csdcc_full_roc_auc_100d": 0.76919,
+      "ungrouped_skfold_same_features_roc_auc_100d": 0.77243,
+      "ungrouped_skfold_with_rescuer_prior_roc_auc_100d": 0.80579,
+      "strict_groupkfold_csdcc_full_pr_auc_100d": 0.55439,
+      "ungrouped_skfold_with_rescuer_prior_pr_auc_100d": 0.60201,
+      "strict_groupkfold_qwk": 0.38212,
+      "ungrouped_skfold_qwk": 0.39844,
+      "auc_inflation_same_features_vs_coldstart_pp": 2.35,
+      "auc_inflation_with_rescuer_history_vs_coldstart_pp": 5.69
+    },
+    "progression": {
+      "v1_logistic_ridge": {
+        "qwk_5class": 0.3566,
+        "qwk_ci95": [
+          0.33551,
+          0.3797
+        ],
+        "pval_qwk_vs_full": 0,
+        "stay_30d_roc_auc": 0.68199,
+        "stay_30d_pr_auc": 0.67615,
+        "stay_30d_brier": 0.22499,
+        "stay_30d_ece": 0.01294,
+        "unadopted_100d_roc_auc": 0.74575,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73099,
+          0.75971
+        ],
+        "pval_auc_vs_full": 0.000001,
+        "unadopted_100d_pr_auc": 0.53322,
+        "unadopted_100d_pr_auc_ci95": [
+          0.50641,
+          0.56358
+        ],
+        "pval_pr_auc_vs_full": 0.003707,
+        "unadopted_100d_brier": 0.16979,
+        "unadopted_100d_brier_ci95": [
+          0.16034,
+          0.17946
+        ],
+        "pval_brier_vs_full": 0.000003,
+        "unadopted_100d_ece": 0.01555,
+        "unadopted_100d_ece_ci95": [
+          0.01108,
+          0.02657
+        ],
+        "pval_ece_vs_full": 0.251004,
+        "unadopted_100d_debiased_ece": 0.01771,
+        "unadopted_100d_abs_mean_bias": 0.00156
+      },
+      "v1_grouped_random_forest": {
+        "qwk_5class": 0.35186,
+        "qwk_ci95": [
+          0.32935,
+          0.37158
+        ],
+        "pval_qwk_vs_full": 0,
+        "stay_30d_roc_auc": 0.68774,
+        "stay_30d_pr_auc": 0.67923,
+        "stay_30d_brier": 0.22316,
+        "stay_30d_ece": 0.00956,
+        "unadopted_100d_roc_auc": 0.75074,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73667,
+          0.76391
+        ],
+        "pval_auc_vs_full": 0.000013,
+        "unadopted_100d_pr_auc": 0.53,
+        "unadopted_100d_pr_auc_ci95": [
+          0.50321,
+          0.55914
+        ],
+        "pval_pr_auc_vs_full": 0.001334,
+        "unadopted_100d_brier": 0.16915,
+        "unadopted_100d_brier_ci95": [
+          0.15998,
+          0.17834
+        ],
+        "pval_brier_vs_full": 0.000001,
+        "unadopted_100d_ece": 0.0162,
+        "unadopted_100d_ece_ci95": [
+          0.00975,
+          0.02863
+        ],
+        "pval_ece_vs_full": 0.228217,
+        "unadopted_100d_debiased_ece": 0.0153,
+        "unadopted_100d_abs_mean_bias": 0.00272
+      },
+      "v1_lightgbm": {
+        "qwk_5class": 0.36601,
+        "qwk_ci95": [
+          0.34198,
+          0.38623
+        ],
+        "pval_qwk_vs_full": 0.002456,
+        "stay_30d_roc_auc": 0.68795,
+        "stay_30d_pr_auc": 0.68208,
+        "stay_30d_brier": 0.22324,
+        "stay_30d_ece": 0.01539,
+        "unadopted_100d_roc_auc": 0.75163,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73868,
+          0.7647
+        ],
+        "pval_auc_vs_full": 0.000068,
+        "unadopted_100d_pr_auc": 0.53678,
+        "unadopted_100d_pr_auc_ci95": [
+          0.51195,
+          0.56624
+        ],
+        "pval_pr_auc_vs_full": 0.012869,
+        "unadopted_100d_brier": 0.16844,
+        "unadopted_100d_brier_ci95": [
+          0.15906,
+          0.17766
+        ],
+        "pval_brier_vs_full": 0.000157,
+        "unadopted_100d_ece": 0.00977,
+        "unadopted_100d_ece_ci95": [
+          0.00781,
+          0.02305
+        ],
+        "pval_ece_vs_full": 0.725956,
+        "unadopted_100d_debiased_ece": 0.00957,
+        "unadopted_100d_abs_mean_bias": 0.00126
+      },
+      "v1_lightgbm_balanced_uncalibrated": {
+        "qwk_5class": 0.36601,
+        "qwk_ci95": [
+          0.34198,
+          0.38623
+        ],
+        "pval_qwk_vs_full": 0.002456,
+        "stay_30d_roc_auc": 0.68589,
+        "stay_30d_pr_auc": 0.67911,
+        "stay_30d_brier": 0.22412,
+        "stay_30d_ece": 0.01485,
+        "unadopted_100d_roc_auc": 0.74926,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73694,
+          0.76349
+        ],
+        "pval_auc_vs_full": 0.000011,
+        "unadopted_100d_pr_auc": 0.53215,
+        "unadopted_100d_pr_auc_ci95": [
+          0.50803,
+          0.56297
+        ],
+        "pval_pr_auc_vs_full": 0.001814,
+        "unadopted_100d_brier": 0.19762,
+        "unadopted_100d_brier_ci95": [
+          0.19104,
+          0.20409
+        ],
+        "pval_brier_vs_full": 0,
+        "unadopted_100d_ece": 0.15679,
+        "unadopted_100d_ece_ci95": [
+          0.13944,
+          0.17361
+        ],
+        "pval_ece_vs_full": 0,
+        "unadopted_100d_debiased_ece": 0.16903,
+        "unadopted_100d_abs_mean_bias": 0.15679
+      },
+      "v1_hgb_single": {
+        "qwk_5class": 0.36345,
+        "qwk_ci95": [
+          0.33697,
+          0.38425
+        ],
+        "pval_qwk_vs_full": 0.000055,
+        "stay_30d_roc_auc": 0.68726,
+        "stay_30d_pr_auc": 0.68172,
+        "stay_30d_brier": 0.22325,
+        "stay_30d_ece": 0.0082,
+        "unadopted_100d_roc_auc": 0.74848,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73588,
+          0.7612
+        ],
+        "pval_auc_vs_full": 0.000002,
+        "unadopted_100d_pr_auc": 0.53347,
+        "unadopted_100d_pr_auc_ci95": [
+          0.50799,
+          0.56348
+        ],
+        "pval_pr_auc_vs_full": 0.00211,
+        "unadopted_100d_brier": 0.16917,
+        "unadopted_100d_brier_ci95": [
+          0.15971,
+          0.17865
+        ],
+        "pval_brier_vs_full": 0,
+        "unadopted_100d_ece": 0.00887,
+        "unadopted_100d_ece_ci95": [
+          0.0087,
+          0.02427
+        ],
+        "pval_ece_vs_full": 0.530485,
+        "unadopted_100d_debiased_ece": 0.00951,
+        "unadopted_100d_abs_mean_bias": 0.0015
+      },
+      "v2_csdcc_coldstart_platt": {
+        "qwk_5class": 0.36446,
+        "qwk_ci95": [
+          0.34081,
+          0.38633
+        ],
+        "pval_qwk_vs_full": 0.000036,
+        "stay_30d_roc_auc": 0.68578,
+        "stay_30d_pr_auc": 0.67935,
+        "stay_30d_brier": 0.22359,
+        "stay_30d_ece": 0.00962,
+        "unadopted_100d_roc_auc": 0.74893,
+        "unadopted_100d_roc_auc_ci95": [
+          0.73693,
+          0.76169
+        ],
+        "pval_auc_vs_full": 0.000001,
+        "unadopted_100d_pr_auc": 0.53265,
+        "unadopted_100d_pr_auc_ci95": [
+          0.50883,
+          0.5624
+        ],
+        "pval_pr_auc_vs_full": 0.000278,
+        "unadopted_100d_brier": 0.16923,
+        "unadopted_100d_brier_ci95": [
+          0.16067,
+          0.17839
+        ],
+        "pval_brier_vs_full": 0,
+        "unadopted_100d_ece": 0.01006,
+        "unadopted_100d_ece_ci95": [
+          0.00862,
+          0.02614
+        ],
+        "pval_ece_vs_full": 0.44456,
+        "unadopted_100d_debiased_ece": 0.01197,
+        "unadopted_100d_abs_mean_bias": 0.00642
+      },
+      "v3_csdcc_cvcbc_full": {
+        "qwk_5class": 0.38212,
+        "qwk_ci95": [
+          0.36053,
+          0.40438
+        ],
+        "pval_qwk_vs_full": 0,
+        "stay_30d_roc_auc": 0.69125,
+        "stay_30d_pr_auc": 0.68354,
+        "stay_30d_brier": 0.22227,
+        "stay_30d_ece": 0.01138,
+        "unadopted_100d_roc_auc": 0.76919,
+        "unadopted_100d_roc_auc_ci95": [
+          0.75505,
+          0.78399
+        ],
+        "pval_auc_vs_full": 0,
+        "unadopted_100d_pr_auc": 0.55439,
+        "unadopted_100d_pr_auc_ci95": [
+          0.53798,
+          0.5803
+        ],
+        "pval_pr_auc_vs_full": 0,
+        "unadopted_100d_brier": 0.16411,
+        "unadopted_100d_brier_ci95": [
+          0.15451,
+          0.17484
+        ],
+        "pval_brier_vs_full": 0,
+        "unadopted_100d_ece": 0.00732,
+        "unadopted_100d_ece_ci95": [
+          0.00652,
+          0.02164
+        ],
+        "pval_ece_vs_full": 0,
+        "unadopted_100d_debiased_ece": 0.00743,
+        "unadopted_100d_abs_mean_bias": 0.00381
+      }
+    },
+    "matched_same_backbone_calibration_ablation": {
+      "raw_uncalibrated": {
+        "roc_auc": 0.74882,
+        "pr_auc": 0.53214,
+        "brier": 0.16944,
+        "overall_ece_10bin": 0.0182,
+        "overall_debiased_ece": 0.01933,
+        "singleton_rescuer_ece": 0.10917,
+        "solo_rescuer_ece": 0.07199,
+        "high_vol_shelter_ece": 0.08435,
+        "senior_ge84m_ece": 0.04834,
+        "senior_ge84m_debiased_ece": 0.0379,
+        "worst_subgroup_binned_ece": 0.10917,
+        "worst_subgroup_binned_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_debiased_ece": 0.11081,
+        "worst_subgroup_debiased_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_abs_mean_bias": 0.10917
+      },
+      "disjoint_platt_scaling": {
+        "roc_auc": 0.74893,
+        "pr_auc": 0.53265,
+        "brier": 0.16923,
+        "overall_ece_10bin": 0.01006,
+        "overall_debiased_ece": 0.01197,
+        "singleton_rescuer_ece": 0.10602,
+        "solo_rescuer_ece": 0.07004,
+        "high_vol_shelter_ece": 0.08067,
+        "senior_ge84m_ece": 0.05994,
+        "senior_ge84m_debiased_ece": 0.06868,
+        "worst_subgroup_binned_ece": 0.10602,
+        "worst_subgroup_binned_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_debiased_ece": 0.10973,
+        "worst_subgroup_debiased_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_abs_mean_bias": 0.10602
+      },
+      "disjoint_global_isotonic": {
+        "roc_auc": 0.7466,
+        "pr_auc": 0.5241,
+        "brier": 0.16992,
+        "overall_ece_10bin": 0.01001,
+        "overall_debiased_ece": 0.0199,
+        "singleton_rescuer_ece": 0.10573,
+        "solo_rescuer_ece": 0.07111,
+        "high_vol_shelter_ece": 0.08009,
+        "senior_ge84m_ece": 0.05408,
+        "senior_ge84m_debiased_ece": 0.01831,
+        "worst_subgroup_binned_ece": 0.10573,
+        "worst_subgroup_binned_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_debiased_ece": 0.11066,
+        "worst_subgroup_debiased_name": "singleton_solo_rescuer_eq_1",
+        "worst_subgroup_abs_mean_bias": 0.10487
+      },
+      "disjoint_unshrunk_subgroup": {
+        "roc_auc": 0.76787,
+        "pr_auc": 0.55152,
+        "brier": 0.16452,
+        "overall_ece_10bin": 0.00781,
+        "overall_debiased_ece": 0.01074,
+        "singleton_rescuer_ece": 0.01676,
+        "solo_rescuer_ece": 0.01327,
+        "high_vol_shelter_ece": 0.02811,
+        "senior_ge84m_ece": 0.07572,
+        "senior_ge84m_debiased_ece": 0.0749,
+        "worst_subgroup_binned_ece": 0.07572,
+        "worst_subgroup_binned_name": "seniors_ge_84m",
+        "worst_subgroup_debiased_ece": 0.0749,
+        "worst_subgroup_debiased_name": "seniors_ge_84m",
+        "worst_subgroup_abs_mean_bias": 0.02811
+      },
+      "disjoint_cv_cbc_ours": {
+        "roc_auc": 0.76919,
+        "pr_auc": 0.55439,
+        "brier": 0.16411,
+        "overall_ece_10bin": 0.00732,
+        "overall_debiased_ece": 0.00743,
+        "singleton_rescuer_ece": 0.02146,
+        "solo_rescuer_ece": 0.01165,
+        "high_vol_shelter_ece": 0.02793,
+        "senior_ge84m_ece": 0.0609,
+        "senior_ge84m_debiased_ece": 0.01121,
+        "worst_subgroup_binned_ece": 0.0609,
+        "worst_subgroup_binned_name": "seniors_ge_84m",
+        "worst_subgroup_debiased_ece": 0.03948,
+        "worst_subgroup_debiased_name": "high_vol_shelter_ge_20",
+        "worst_subgroup_abs_mean_bias": 0.02644
+      }
+    },
+    "cs_dcc_conformal_90_ablation": {
+      "nominal_coverage_target": 0.9,
+      "stay_reconstruction_specification": {
+        "censor_free_bucket_lower_bounds_days": {
+          "0": 0,
+          "1": 1,
+          "2": 8,
+          "3": 31,
+          "4": 100
+        },
+        "reference_bucket_midpoints_days": {
+          "0": 0.5,
+          "1": 4,
+          "2": 19,
+          "3": 60,
+          "4": 120
+        },
+        "parameter_free_discrete_label_target": "Y_i = 1{AdoptionSpeed_i == 4} in {0, 1} (zero day-reconstruction assumption)"
+      },
+      "naive_iid_discrete_cls90_cluster_equal_coverage": 0.85,
+      "naive_iid_stay90_row_marginal_coverage": 0.8923,
+      "naive_iid_stay90_cluster_equal_coverage": 0.8466,
+      "naive_iid_stay90_solo_rescuer_coverage": 0.8473,
+      "csdcc_discrete_cls90_row_marginal_coverage": 0.9106,
+      "csdcc_discrete_cls90_cluster_equal_coverage": 0.9006,
+      "csdcc_discrete_cls90_singleton_coverage": 0.9038,
+      "csdcc_stay90_row_marginal_coverage": 0.9088,
+      "csdcc_stay90_cluster_equal_coverage": 0.896,
+      "csdcc_stay90_censor_free_lower_bound_coverage": 0.968,
+      "csdcc_stay90_singleton_solo_coverage": 0.8977,
+      "csdcc_stay90_solo_le3_coverage": 0.8969,
+      "csdcc_stay90_senior_coverage": 0.9342,
+      "mean_upper_bound_days_iid": 113.41,
+      "mean_upper_bound_days_csdcc": 109.65,
+      "per_cardinality_stratum": {
+        "rt0": {
+          "label": "Singleton Solo Rescuer (N_g = 1)",
+          "a_k": 1,
+          "b_k": 1,
+          "ratio_bk_ak": 1,
+          "n_total_clusters": 3783,
+          "n_total_listings": 3783,
+          "mean_untouched_cal_clusters_M_k": 484,
+          "discrete_label90_cluster_coverage": 0.9038,
+          "discrete_label90_listing_coverage": 0.9038,
+          "stay90_midpoint_cluster_coverage": 0.8977,
+          "stay90_midpoint_listing_coverage": 0.8977,
+          "stay90_censor_free_min_listing_coverage": 0.9754,
+          "naive_iid_stay90_listing_coverage": 0.8279
+        },
+        "rt1": {
+          "label": "Small Rescuer (N_g in [2, 3])",
+          "a_k": 2,
+          "b_k": 3,
+          "ratio_bk_ak": 1.5,
+          "n_total_clusters": 1126,
+          "n_total_listings": 2570,
+          "mean_untouched_cal_clusters_M_k": 144,
+          "discrete_label90_cluster_coverage": 0.894,
+          "discrete_label90_listing_coverage": 0.8969,
+          "stay90_midpoint_cluster_coverage": 0.8936,
+          "stay90_midpoint_listing_coverage": 0.8957,
+          "stay90_censor_free_min_listing_coverage": 0.956,
+          "naive_iid_stay90_listing_coverage": 0.8759
+        },
+        "rt2": {
+          "label": "Repeat & Institutional Shelter Rescuer (N_g >= 4)",
+          "a_k": 4,
+          "b_k": 459,
+          "ratio_bk_ak": 114.75,
+          "n_total_clusters": 686,
+          "n_total_listings": 8640,
+          "mean_untouched_cal_clusters_M_k": 92,
+          "discrete_label90_cluster_coverage": 0.8939,
+          "discrete_label90_listing_coverage": 0.9176,
+          "stay90_midpoint_cluster_coverage": 0.8907,
+          "stay90_midpoint_listing_coverage": 0.9175,
+          "stay90_censor_free_min_listing_coverage": 0.9647,
+          "naive_iid_stay90_listing_coverage": 0.9255
+        }
+      }
+    },
+    "cluster_ltt_fold_certificate_audit": {
+      "0.42": {
+        "target_false_spend_q": 0.42,
+        "certified_min_chronic_rm_pct": 58,
+        "fold_certified_thresholds": [
+          0.66,
+          0.63,
+          1.01,
+          1.01,
+          1.01
+        ],
+        "fold_active_va_clusters": [
+          140,
+          192,
+          0,
+          0,
+          0
+        ],
+        "fold_heldout_fsr": [
+          0.2547,
+          0.3212,
+          0,
+          0,
+          0
+        ],
+        "mean_heldout_fsr": 0.1152,
+        "mean_heldout_chronic_rm_precision_pct": 88.48,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      },
+      "0.45": {
+        "target_false_spend_q": 0.45,
+        "certified_min_chronic_rm_pct": 55,
+        "fold_certified_thresholds": [
+          0.45,
+          0.63,
+          0.66,
+          0.66,
+          1.01
+        ],
+        "fold_active_va_clusters": [
+          494,
+          192,
+          145,
+          160,
+          0
+        ],
+        "fold_heldout_fsr": [
+          0.4129,
+          0.3212,
+          0.2988,
+          0.2671,
+          0
+        ],
+        "mean_heldout_fsr": 0.26,
+        "mean_heldout_chronic_rm_precision_pct": 74,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      },
+      "0.48": {
+        "target_false_spend_q": 0.48,
+        "certified_min_chronic_rm_pct": 52,
+        "fold_certified_thresholds": [
+          0.39,
+          0.46,
+          0.62,
+          0.62,
+          0.43
+        ],
+        "fold_active_va_clusters": [
+          596,
+          454,
+          221,
+          218,
+          497
+        ],
+        "fold_heldout_fsr": [
+          0.4459,
+          0.3763,
+          0.335,
+          0.3238,
+          0.4135
+        ],
+        "mean_heldout_fsr": 0.3789,
+        "mean_heldout_chronic_rm_precision_pct": 62.11,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      },
+      "0.52": {
+        "target_false_spend_q": 0.52,
+        "certified_min_chronic_rm_pct": 48,
+        "fold_certified_thresholds": [
+          0.36,
+          0.42,
+          0.35,
+          0.55,
+          0.37
+        ],
+        "fold_active_va_clusters": [
+          656,
+          527,
+          676,
+          339,
+          626
+        ],
+        "fold_heldout_fsr": [
+          0.4607,
+          0.4274,
+          0.4988,
+          0.3531,
+          0.4489
+        ],
+        "mean_heldout_fsr": 0.4378,
+        "mean_heldout_chronic_rm_precision_pct": 56.22,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      },
+      "0.58": {
+        "target_false_spend_q": 0.58,
+        "certified_min_chronic_rm_pct": 42,
+        "fold_certified_thresholds": [
+          0.26,
+          0.32,
+          0.23,
+          0.34,
+          0.28
+        ],
+        "fold_active_va_clusters": [
+          843,
+          710,
+          921,
+          687,
+          803
+        ],
+        "fold_heldout_fsr": [
+          0.5013,
+          0.487,
+          0.5665,
+          0.5011,
+          0.4957
+        ],
+        "mean_heldout_fsr": 0.5103,
+        "mean_heldout_chronic_rm_precision_pct": 48.97,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      },
+      "1.00": {
+        "target_false_spend_q": 1,
+        "certified_min_chronic_rm_pct": 0,
+        "fold_certified_thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold_active_va_clusters": [
+          1117,
+          1119,
+          1120,
+          1119,
+          1120
+        ],
+        "fold_heldout_fsr": [
+          0.5949,
+          0.6059,
+          0.6358,
+          0.6155,
+          0.6044
+        ],
+        "mean_heldout_fsr": 0.6113,
+        "mean_heldout_chronic_rm_precision_pct": 38.87,
+        "empirical_fold_violations_of_5": 0,
+        "nominal_delta": 0.05
+      }
+    },
+    "reliability_curves": {
+      "v1_lightgbm_balanced_uncalibrated": {
+        "stay_30d": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.17285,
+            "empirical_rate": 0.29102,
+            "count": 323
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.25856,
+            "empirical_rate": 0.29403,
+            "count": 2010
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.34934,
+            "empirical_rate": 0.35268,
+            "count": 2980
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.44802,
+            "empirical_rate": 0.44785,
+            "count": 2809
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54932,
+            "empirical_rate": 0.53646,
+            "count": 2263
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.649,
+            "empirical_rate": 0.64012,
+            "count": 2084
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.74678,
+            "empirical_rate": 0.72815,
+            "count": 1659
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.8379,
+            "empirical_rate": 0.81477,
+            "count": 799
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1,
+            "mean_pred": 0.91932,
+            "empirical_rate": 0.83333,
+            "count": 66
+          }
+        ],
+        "unadopted_100d": [
+          {
+            "bin_low": 0,
+            "bin_high": 0.1,
+            "mean_pred": 0.07128,
+            "empirical_rate": 0.03973,
+            "count": 730
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.15306,
+            "empirical_rate": 0.09656,
+            "count": 2092
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.24935,
+            "empirical_rate": 0.141,
+            "count": 2305
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.34917,
+            "empirical_rate": 0.18125,
+            "count": 2080
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.44821,
+            "empirical_rate": 0.25784,
+            "count": 1850
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54966,
+            "empirical_rate": 0.30989,
+            "count": 1578
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.65033,
+            "empirical_rate": 0.43133,
+            "count": 1711
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.74821,
+            "empirical_rate": 0.54556,
+            "count": 1756
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.83911,
+            "empirical_rate": 0.67141,
+            "count": 843
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1,
+            "mean_pred": 0.91564,
+            "empirical_rate": 0.75,
+            "count": 48
+          }
+        ]
+      },
+      "v2_csdcc_coldstart_platt": {
+        "stay_30d": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.18682,
+            "empirical_rate": 0.18644,
+            "count": 59
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.26352,
+            "empirical_rate": 0.28616,
+            "count": 1590
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.3518,
+            "empirical_rate": 0.33956,
+            "count": 3210
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.44825,
+            "empirical_rate": 0.43792,
+            "count": 3286
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54853,
+            "empirical_rate": 0.54988,
+            "count": 2446
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.64814,
+            "empirical_rate": 0.63914,
+            "count": 2131
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.74887,
+            "empirical_rate": 0.75303,
+            "count": 1648
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.83201,
+            "empirical_rate": 0.82315,
+            "count": 622
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1,
+            "mean_pred": 0.90545,
+            "empirical_rate": 1,
+            "count": 1
+          }
+        ],
+        "unadopted_100d": [
+          {
+            "bin_low": 0,
+            "bin_high": 0.1,
+            "mean_pred": 0.07563,
+            "empirical_rate": 0.06269,
+            "count": 1930
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.1474,
+            "empirical_rate": 0.15087,
+            "count": 4686
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.24537,
+            "empirical_rate": 0.23567,
+            "count": 2652
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.34809,
+            "empirical_rate": 0.35457,
+            "count": 1695
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.45078,
+            "empirical_rate": 0.44238,
+            "count": 1510
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54745,
+            "empirical_rate": 0.50738,
+            "count": 1287
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.64544,
+            "empirical_rate": 0.64009,
+            "count": 878
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.73718,
+            "empirical_rate": 0.73171,
+            "count": 328
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.81869,
+            "empirical_rate": 0.74074,
+            "count": 27
+          }
+        ]
+      },
+      "v3_csdcc_cvcbc_full": {
+        "stay_30d": [
+          {
+            "bin_low": 0,
+            "bin_high": 0.1,
+            "mean_pred": 0.005,
+            "empirical_rate": 0.5,
+            "count": 2
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.18295,
+            "empirical_rate": 0.23776,
+            "count": 143
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.25972,
+            "empirical_rate": 0.28842,
+            "count": 2004
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.35185,
+            "empirical_rate": 0.34213,
+            "count": 2993
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.4478,
+            "empirical_rate": 0.44556,
+            "count": 2985
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54803,
+            "empirical_rate": 0.5526,
+            "count": 2443
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.64805,
+            "empirical_rate": 0.63511,
+            "count": 2028
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.74745,
+            "empirical_rate": 0.75326,
+            "count": 1609
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.83753,
+            "empirical_rate": 0.81167,
+            "count": 754
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1,
+            "mean_pred": 0.91456,
+            "empirical_rate": 0.84375,
+            "count": 32
+          }
+        ],
+        "unadopted_100d": [
+          {
+            "bin_low": 0,
+            "bin_high": 0.1,
+            "mean_pred": 0.06645,
+            "empirical_rate": 0.06861,
+            "count": 2988
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "mean_pred": 0.14588,
+            "empirical_rate": 0.13769,
+            "count": 3704
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "mean_pred": 0.24658,
+            "empirical_rate": 0.25147,
+            "count": 2386
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "mean_pred": 0.34791,
+            "empirical_rate": 0.35111,
+            "count": 1800
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "mean_pred": 0.44787,
+            "empirical_rate": 0.43968,
+            "count": 1492
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "mean_pred": 0.54988,
+            "empirical_rate": 0.55189,
+            "count": 1214
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "mean_pred": 0.64718,
+            "empirical_rate": 0.61665,
+            "count": 913
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "mean_pred": 0.73957,
+            "empirical_rate": 0.71325,
+            "count": 415
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "mean_pred": 0.82735,
+            "empirical_rate": 0.80247,
+            "count": 81
+          }
+        ]
+      }
+    },
+    "subgroup_error_analysis": {
+      "dogs": {
+        "count": 8132,
+        "empirical_100d_rate": 0.2969,
+        "mean_predicted_100d": 0.3009,
+        "abs_mean_calibration_bias": 0.0041,
+        "roc_auc_100d": 0.7664,
+        "brier_100d": 0.1693,
+        "ece_100d": 0.0121,
+        "debiased_ece_100d": 0.0128,
+        "stay90_coverage_naive_iid": 0.8997,
+        "stay90_coverage_csdcc": 0.9204,
+        "discrete_label90_coverage_csdcc": 0.9086
+      },
+      "cats": {
+        "count": 6861,
+        "empirical_100d_rate": 0.2599,
+        "mean_predicted_100d": 0.2633,
+        "abs_mean_calibration_bias": 0.0035,
+        "roc_auc_100d": 0.7703,
+        "brier_100d": 0.1579,
+        "ece_100d": 0.0114,
+        "debiased_ece_100d": 0.0079,
+        "stay90_coverage_naive_iid": 0.8837,
+        "stay90_coverage_csdcc": 0.8949,
+        "discrete_label90_coverage_csdcc": 0.9128
+      },
+      "puppies_kittens_le_3m": {
+        "count": 7952,
+        "empirical_100d_rate": 0.1846,
+        "mean_predicted_100d": 0.189,
+        "abs_mean_calibration_bias": 0.0044,
+        "roc_auc_100d": 0.7543,
+        "brier_100d": 0.129,
+        "ece_100d": 0.0117,
+        "debiased_ece_100d": 0.0124,
+        "stay90_coverage_naive_iid": 0.8735,
+        "stay90_coverage_csdcc": 0.8925,
+        "discrete_label90_coverage_csdcc": 0.9076
+      },
+      "adults_4_to_83m": {
+        "count": 6798,
+        "empirical_100d_rate": 0.3889,
+        "mean_predicted_100d": 0.392,
+        "abs_mean_calibration_bias": 0.003,
+        "roc_auc_100d": 0.7224,
+        "brier_100d": 0.2042,
+        "ece_100d": 0.0158,
+        "debiased_ece_100d": 0.0163,
+        "stay90_coverage_naive_iid": 0.9156,
+        "stay90_coverage_csdcc": 0.9269,
+        "discrete_label90_coverage_csdcc": 0.915
+      },
+      "seniors_ge_84m": {
+        "count": 243,
+        "empirical_100d_rate": 0.3498,
+        "mean_predicted_100d": 0.3557,
+        "abs_mean_calibration_bias": 0.0059,
+        "roc_auc_100d": 0.7233,
+        "brier_100d": 0.1929,
+        "ece_100d": 0.0609,
+        "debiased_ece_100d": 0.0112,
+        "stay90_coverage_naive_iid": 0.8601,
+        "stay90_coverage_csdcc": 0.9342,
+        "discrete_label90_coverage_csdcc": 0.8848
+      },
+      "mixed_breed": {
+        "count": 8766,
+        "empirical_100d_rate": 0.3018,
+        "mean_predicted_100d": 0.3016,
+        "abs_mean_calibration_bias": 0.0002,
+        "roc_auc_100d": 0.7726,
+        "brier_100d": 0.1696,
+        "ece_100d": 0.0081,
+        "debiased_ece_100d": 0.0109,
+        "stay90_coverage_naive_iid": 0.8996,
+        "stay90_coverage_csdcc": 0.9204,
+        "discrete_label90_coverage_csdcc": 0.9119
+      },
+      "purebred": {
+        "count": 6227,
+        "empirical_100d_rate": 0.2491,
+        "mean_predicted_100d": 0.2586,
+        "abs_mean_calibration_bias": 0.0095,
+        "roc_auc_100d": 0.7593,
+        "brier_100d": 0.1564,
+        "ece_100d": 0.0115,
+        "debiased_ece_100d": 0.0106,
+        "stay90_coverage_naive_iid": 0.8821,
+        "stay90_coverage_csdcc": 0.8924,
+        "discrete_label90_coverage_csdcc": 0.9086
+      },
+      "dark_coat": {
+        "count": 5775,
+        "empirical_100d_rate": 0.2987,
+        "mean_predicted_100d": 0.2961,
+        "abs_mean_calibration_bias": 0.0026,
+        "roc_auc_100d": 0.7658,
+        "brier_100d": 0.1703,
+        "ece_100d": 0.0131,
+        "debiased_ece_100d": 0.0101,
+        "stay90_coverage_naive_iid": 0.8909,
+        "stay90_coverage_csdcc": 0.9119,
+        "discrete_label90_coverage_csdcc": 0.906
+      },
+      "singleton_solo_rescuer_eq_1": {
+        "count": 3783,
+        "empirical_100d_rate": 0.4367,
+        "mean_predicted_100d": 0.4334,
+        "abs_mean_calibration_bias": 0.0033,
+        "roc_auc_100d": 0.7084,
+        "brier_100d": 0.2143,
+        "ece_100d": 0.0215,
+        "debiased_ece_100d": 0.0238,
+        "stay90_coverage_naive_iid": 0.8279,
+        "stay90_coverage_csdcc": 0.8977,
+        "discrete_label90_coverage_csdcc": 0.9038
+      },
+      "solo_low_vol_rescuer_le_3": {
+        "count": 6353,
+        "empirical_100d_rate": 0.3891,
+        "mean_predicted_100d": 0.3895,
+        "abs_mean_calibration_bias": 0.0004,
+        "roc_auc_100d": 0.7249,
+        "brier_100d": 0.2032,
+        "ece_100d": 0.0116,
+        "debiased_ece_100d": 0.015,
+        "stay90_coverage_naive_iid": 0.8473,
+        "stay90_coverage_csdcc": 0.8969,
+        "discrete_label90_coverage_csdcc": 0.901
+      },
+      "high_vol_shelter_ge_20": {
+        "count": 4479,
+        "empirical_100d_rate": 0.1782,
+        "mean_predicted_100d": 0.2046,
+        "abs_mean_calibration_bias": 0.0264,
+        "roc_auc_100d": 0.7839,
+        "brier_100d": 0.1222,
+        "ece_100d": 0.0279,
+        "debiased_ece_100d": 0.0395,
+        "stay90_coverage_naive_iid": 0.9404,
+        "stay90_coverage_csdcc": 0.9393,
+        "discrete_label90_coverage_csdcc": 0.9366
+      }
+    },
+    "solo_rescuer_ece_reduction_pct_vs_global_platt": 83.37,
+    "solo_rescuer_ece_improvement_vs_unshrunk_pp": 0.162,
+    "cross_regime_generality_experiments": {
+      "informative_cluster_size_stress_test": {
+        "rho_0.00": {
+          "rho_informative_size_slope": 0,
+          "singleton_empirical_rate": 0.3201,
+          "shelter_ge4_empirical_rate": 0.266,
+          "global_platt_singleton_ece": 0.0183,
+          "cv_cbc_singleton_ece": 0.016,
+          "naive_iid_cluster_equal_cov90": 0.9042,
+          "naive_iid_singleton_cov90": 0.9059,
+          "cs_dcc_cluster_equal_cov90": 0.9045,
+          "cs_dcc_singleton_cov90": 0.9022,
+          "uncertified_mean_fsr": 0.6731,
+          "cluster_ltt_q045_mean_fsr": 0,
+          "cluster_ltt_q045_violations_of_5": 0
+        },
+        "rho_0.25": {
+          "rho_informative_size_slope": 0.25,
+          "singleton_empirical_rate": 0.4103,
+          "shelter_ge4_empirical_rate": 0.2133,
+          "global_platt_singleton_ece": 0.0872,
+          "cv_cbc_singleton_ece": 0.0043,
+          "naive_iid_cluster_equal_cov90": 0.8829,
+          "naive_iid_singleton_cov90": 0.8789,
+          "cs_dcc_cluster_equal_cov90": 0.9035,
+          "cs_dcc_singleton_cov90": 0.9003,
+          "uncertified_mean_fsr": 0.612,
+          "cluster_ltt_q045_mean_fsr": 0.1417,
+          "cluster_ltt_q045_violations_of_5": 0
+        },
+        "rho_0.50": {
+          "rho_informative_size_slope": 0.5,
+          "singleton_empirical_rate": 0.4843,
+          "shelter_ge4_empirical_rate": 0.1727,
+          "global_platt_singleton_ece": 0.1592,
+          "cv_cbc_singleton_ece": 0.009,
+          "naive_iid_cluster_equal_cov90": 0.8599,
+          "naive_iid_singleton_cov90": 0.8459,
+          "cs_dcc_cluster_equal_cov90": 0.9033,
+          "cs_dcc_singleton_cov90": 0.9048,
+          "uncertified_mean_fsr": 0.5632,
+          "cluster_ltt_q045_mean_fsr": 0.2949,
+          "cluster_ltt_q045_violations_of_5": 0
+        },
+        "rho_0.75": {
+          "rho_informative_size_slope": 0.75,
+          "singleton_empirical_rate": 0.5448,
+          "shelter_ge4_empirical_rate": 0.1319,
+          "global_platt_singleton_ece": 0.2266,
+          "cv_cbc_singleton_ece": 0.0116,
+          "naive_iid_cluster_equal_cov90": 0.8269,
+          "naive_iid_singleton_cov90": 0.8049,
+          "cs_dcc_cluster_equal_cov90": 0.9005,
+          "cs_dcc_singleton_cov90": 0.9022,
+          "uncertified_mean_fsr": 0.5235,
+          "cluster_ltt_q045_mean_fsr": 0.3608,
+          "cluster_ltt_q045_violations_of_5": 0
+        }
+      },
+      "geographic_12state_ood_transfer": {
+        "train_domain": "Selangor + Kuala Lumpur Urban Core (12,559 listings, 4,669 rescuers, 26.63% 100d+ rate)",
+        "test_ood_domain": "12 Other Malaysian States, Strictly Rescuer-Disjoint (2,434 listings, 926 unseen rescuers, 35.05% 100d+ rate)",
+        "global_platt_ood_roc_auc": 0.7306,
+        "cv_cbc_ood_roc_auc": 0.7367,
+        "global_platt_ood_brier": 0.1995,
+        "cv_cbc_ood_brier": 0.1985,
+        "global_platt_ood_ece": 0.0719,
+        "cv_cbc_ood_ece": 0.0669,
+        "naive_iid_ood_cluster_cov90": 0.8266,
+        "naive_iid_ood_singleton_cov90": 0.8145,
+        "cs_dcc_ood_cluster_cov90": 0.878,
+        "cs_dcc_ood_singleton_cov90": 0.879,
+        "ood_cluster_ltt_transfer": {
+          "q_0.48": {
+            "certified_lambda": 0.66,
+            "active_ood_clusters": 124,
+            "ood_false_spend_ratio": 0.2354,
+            "ood_chronic_rm_precision_pct": 76.46
+          },
+          "q_0.52": {
+            "certified_lambda": 0.64,
+            "active_ood_clusters": 151,
+            "ood_false_spend_ratio": 0.2548,
+            "ood_chronic_rm_precision_pct": 74.52
+          },
+          "q_1.00": {
+            "certified_lambda": 0,
+            "active_ood_clusters": 926,
+            "ood_false_spend_ratio": 0.566,
+            "ood_chronic_rm_precision_pct": 43.4
+          }
+        }
+      }
+    }
+  },
+  "model2_pawpularity_and_uplift": {
+    "pawpularity_cv_progression": {
+      "v0_constant_mean": {
+        "rmse": 20.5919,
+        "mae": 15.4273,
+        "r2": -0.0001,
+        "spearman_r": -0.0127
+      },
+      "v1_ridge_linear": {
+        "rmse": 20.2519,
+        "mae": 15.1282,
+        "r2": 0.03266,
+        "spearman_r": 0.1562
+      },
+      "v1_random_forest": {
+        "rmse": 20.2632,
+        "mae": 15.1325,
+        "r2": 0.03158,
+        "spearman_r": 0.1634
+      },
+      "v2_pawbridge_regularized_hgb": {
+        "rmse": 20.234,
+        "mae": 15.112,
+        "r2": 0.03437,
+        "spearman_r": 0.1662
+      }
+    },
+    "optical_canvas_validation": {
+      "n_real_sample_photos_tested": 13,
+      "canvas_resolution": "192x192",
+      "mean_clean_photo_optical_score": 75.78,
+      "mean_gaussian_blurred_optical_score": 42.39,
+      "mean_underexposed_dark_optical_score": 31.7
+    },
+    "cross_sectional_non_identifiability_audit": {
+      "vaccination": {
+        "attribute": "Vaccination",
+        "n_within_rescuer_fe": 1089,
+        "n_informative_rescuers": 157,
+        "naive_all_ages_delta_days": 11.96,
+        "age_ge6m_unadjusted_delta_days": -3.88,
+        "pooled_cross_rescuer_aipw_delta_days": -1.24,
+        "pooled_aipw_delta_ci95": [
+          -6.7,
+          3.27
+        ],
+        "within_rescuer_fe_delta_days": 6.12,
+        "within_rescuer_fe_se": 2.97,
+        "within_rescuer_fe_ci95": [
+          0.3,
+          11.93
+        ],
+        "within_rescuer_t_stat": 2.06,
+        "cinelli_hazlett_partial_r2_pct": 0.456,
+        "cinelli_hazlett_rv_q1_pct": 6.54,
+        "benchmark_age_partial_r2_treatment_pct": 3.83,
+        "benchmark_age_partial_r2_outcome_pct": 0
+      },
+      "deworming": {
+        "attribute": "Deworming",
+        "n_within_rescuer_fe": 773,
+        "n_informative_rescuers": 124,
+        "naive_all_ages_delta_days": 5.71,
+        "age_ge6m_unadjusted_delta_days": -6.55,
+        "pooled_cross_rescuer_aipw_delta_days": -3.95,
+        "pooled_aipw_delta_ci95": [
+          -9.22,
+          1.5
+        ],
+        "within_rescuer_fe_delta_days": 5.13,
+        "within_rescuer_fe_se": 4.13,
+        "within_rescuer_fe_ci95": [
+          -2.96,
+          13.22
+        ],
+        "within_rescuer_t_stat": 1.24,
+        "cinelli_hazlett_partial_r2_pct": 0.239,
+        "cinelli_hazlett_rv_q1_pct": 4.78,
+        "benchmark_age_partial_r2_treatment_pct": 0.94,
+        "benchmark_age_partial_r2_outcome_pct": 0
+      },
+      "sterilization": {
+        "attribute": "Sterilization",
+        "n_within_rescuer_fe": 1439,
+        "n_informative_rescuers": 219,
+        "naive_all_ages_delta_days": 22.66,
+        "age_ge6m_unadjusted_delta_days": 9.61,
+        "pooled_cross_rescuer_aipw_delta_days": 7.34,
+        "pooled_aipw_delta_ci95": [
+          3.29,
+          11.11
+        ],
+        "within_rescuer_fe_delta_days": 10.17,
+        "within_rescuer_fe_se": 2.87,
+        "within_rescuer_fe_ci95": [
+          4.54,
+          15.8
+        ],
+        "within_rescuer_t_stat": 3.54,
+        "cinelli_hazlett_partial_r2_pct": 1.02,
+        "cinelli_hazlett_rv_q1_pct": 9.65,
+        "benchmark_age_partial_r2_treatment_pct": 1.37,
+        "benchmark_age_partial_r2_outcome_pct": 0.02
+      },
+      "photo_completeness_ge5": {
+        "attribute": "PhotoAmt_ge_5",
+        "n_within_rescuer_fe": 3303,
+        "n_informative_rescuers": 339,
+        "naive_all_ages_delta_days": -10.87,
+        "age_ge6m_unadjusted_delta_days": -10.87,
+        "pooled_cross_rescuer_aipw_delta_days": -9.83,
+        "pooled_aipw_delta_ci95": [
+          -13.24,
+          -6.24
+        ],
+        "within_rescuer_fe_delta_days": 3,
+        "within_rescuer_fe_se": 2.4,
+        "within_rescuer_fe_ci95": [
+          -1.7,
+          7.7
+        ],
+        "within_rescuer_t_stat": 1.25,
+        "cinelli_hazlett_partial_r2_pct": 0.053,
+        "cinelli_hazlett_rv_q1_pct": 2.27,
+        "benchmark_age_partial_r2_treatment_pct": 0.35,
+        "benchmark_age_partial_r2_outcome_pct": 4.39
+      },
+      "scientific_conclusion": "Decomposing PetFinder's cross-sectional snapshot associations demonstrates why counterfactual adoption speedup is non-identifiable without longitudinal treatment timestamps: (1) cross-rescuer institutional selection and puppy age confounding inflate raw differences (+22.66d sterilization drops to +10.17d within-rescuer FE), while (2) within repeat rescuers, residual positive coefficients (+10.17d sterilization, +6.12d vaccination, +3.00d 5+ photos) reflect the joint, inseparable effect of post-intake time-at-risk procedure accumulation and unmeasured within-rescuer clinical triage/severity selection. Consequently, PawBridge eschews causal speedup claims and optimizes risk-averse pessimistic conformal care-liability coverage."
+    }
+  },
+  "model3_submodular_care_allocator": {
+    "evaluation_protocol": "Ex-Post Held-Out Ground Truth across all 18 (3x6) Factorial Cells + 9-Row Stepwise/Uncertainty Ablation + 6-Point 2D Precision–Breadth Pareto Frontier (50 disjoint RescuerID cohorts, 14,993 listings)",
+    "metric_taxonomy": {
+      "exact_observed_binary_metrics": [
+        "gt_chronic_rm_precision_pct",
+        "empirical_false_spend_ratio_mean",
+        "gt_100d_animals_funded_mean",
+        "gt_100d_chronic_precision_pct",
+        "gt_unique_100d_rescuers_reached_mean",
+        "deployed_spend_rm_mean",
+        "escrow_reserve_rm_mean"
+      ],
+      "modeled_care_schedule_metrics": [
+        "gt_realized_longstay_rm_covered_mean",
+        "gt_concave_rescuer_welfare_mean"
+      ]
+    },
+    "budget_per_cohort_rm": 10000,
+    "budget_per_cohort_usd": 2247.19,
+    "c_max_cluster_cap_rm": 220,
+    "n_disjoint_cohorts": 50,
+    "mean_listings_per_cohort": 299.9,
+    "knapsack_theoretical_guarantee": {
+      "max_item_cost_m2_rm": 180,
+      "budget_rm": 10000,
+      "kappa_cmax_over_B": 0.018,
+      "guaranteed_approximation_ratio_1_minus_exp_neg_1_minus_kappa": 0.6254,
+      "lazy_heap_complexity_statement": "O((|E| + K_re) log |E|) = O(|E|^2 log |E|) heap operations",
+      "empirical_mean_lazy_evals_s4_full_m2": 1176.2,
+      "empirical_mean_naive_evals_s4_full_m2": 154966,
+      "empirical_eval_speedup_factor_s4_full_m2": 131.75,
+      "empirical_mean_lazy_evals_ltt_q045_m2": 113.4,
+      "empirical_mean_naive_evals_ltt_q045_m2": 1772.9
+    },
+    "factorial_3x6_results": {
+      "M1_lump_sum_full_deficit": {
+        "A1_uniform_random": {
+          "gt_chronic_rm_precision_pct": 30.95,
+          "gt_chronic_rm_precision_ci95": [
+            5.46,
+            59.01
+          ],
+          "empirical_false_spend_ratio_mean": 0.6905,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 5.6,
+          "gt_100d_animals_funded_mean": 7.78,
+          "gt_100d_animals_funded_ci95": [
+            2.23,
+            14.55
+          ],
+          "gt_100d_chronic_precision_pct": 30.33,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 5.64,
+          "gt_unique_100d_rescuers_reached_mean": 6.82,
+          "gt_cvar10_worst_decile_100d_funded": 2.4,
+          "gt_censor_free_min_stay_days_funded_mean": 1005.1,
+          "deployed_spend_rm_mean": 9962.7,
+          "escrow_reserve_rm_mean": 37.3,
+          "gt_realized_longstay_rm_covered_mean": 4822.2,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1890.9,
+            7429.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 2097.6,
+          "gt_total_pets_funded_mean": 26.16,
+          "mean_lazy_heap_evals": 299.9,
+          "mean_naive_quadratic_evals": 299.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 2.625e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.257e-9,
+          "wilcoxon_pval_welfare_vs_ref": 0.0008807
+        },
+        "A2_visual_popularity": {
+          "gt_chronic_rm_precision_pct": 15.74,
+          "gt_chronic_rm_precision_ci95": [
+            0,
+            34.1
+          ],
+          "empirical_false_spend_ratio_mean": 0.8426,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 0.39,
+          "gt_100d_animals_funded_mean": 3.24,
+          "gt_100d_animals_funded_ci95": [
+            0,
+            7
+          ],
+          "gt_100d_chronic_precision_pct": 13.59,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 2.9,
+          "gt_unique_100d_rescuers_reached_mean": 2.86,
+          "gt_cvar10_worst_decile_100d_funded": 0.2,
+          "gt_censor_free_min_stay_days_funded_mean": 571.8,
+          "deployed_spend_rm_mean": 9950.7,
+          "escrow_reserve_rm_mean": 49.3,
+          "gt_realized_longstay_rm_covered_mean": 3629.5,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1124.9,
+            5855.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 1482.9,
+          "gt_total_pets_funded_mean": 24.2,
+          "mean_lazy_heap_evals": 299.9,
+          "mean_naive_quadratic_evals": 299.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.11e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.11e-9,
+          "wilcoxon_pval_welfare_vs_ref": 0.005942
+        },
+        "A3_uncalibrated_gbdt_greedy": {
+          "gt_chronic_rm_precision_pct": 62.72,
+          "gt_chronic_rm_precision_ci95": [
+            39.61,
+            87.31
+          ],
+          "empirical_false_spend_ratio_mean": 0.3728,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 34.59,
+          "gt_100d_animals_funded_mean": 14.84,
+          "gt_100d_animals_funded_ci95": [
+            7.22,
+            23.77
+          ],
+          "gt_100d_chronic_precision_pct": 62.12,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 9.24,
+          "gt_unique_100d_rescuers_reached_mean": 11.36,
+          "gt_cvar10_worst_decile_100d_funded": 6.6,
+          "gt_censor_free_min_stay_days_funded_mean": 1648.3,
+          "deployed_spend_rm_mean": 9956.5,
+          "escrow_reserve_rm_mean": 43.5,
+          "gt_realized_longstay_rm_covered_mean": 7519.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            4780.4,
+            9315.3
+          ],
+          "gt_concave_rescuer_welfare_mean": 2968.1,
+          "gt_total_pets_funded_mean": 24.12,
+          "mean_lazy_heap_evals": 299.9,
+          "mean_naive_quadratic_evals": 299.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.8109,
+          "wilcoxon_pval_animal_prec_vs_ref": 0.8859,
+          "wilcoxon_pval_welfare_vs_ref": 2.434e-13
+        },
+        "A4_calibrated_modular_greedy": {
+          "gt_chronic_rm_precision_pct": 66.9,
+          "gt_chronic_rm_precision_ci95": [
+            36.58,
+            89.44
+          ],
+          "empirical_false_spend_ratio_mean": 0.331,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 33.19,
+          "gt_100d_animals_funded_mean": 16.62,
+          "gt_100d_animals_funded_ci95": [
+            9,
+            23
+          ],
+          "gt_100d_chronic_precision_pct": 64.41,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 10.34,
+          "gt_unique_100d_rescuers_reached_mean": 14.52,
+          "gt_cvar10_worst_decile_100d_funded": 8,
+          "gt_censor_free_min_stay_days_funded_mean": 1818.1,
+          "deployed_spend_rm_mean": 9950.5,
+          "escrow_reserve_rm_mean": 49.5,
+          "gt_realized_longstay_rm_covered_mean": 7703.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            4969.5,
+            9407.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 3372.2,
+          "gt_total_pets_funded_mean": 26.28,
+          "mean_lazy_heap_evals": 299.9,
+          "mean_naive_quadratic_evals": 299.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.1543,
+          "wilcoxon_pval_animal_prec_vs_ref": 0.08579,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A4b_calibrated_1tranche_cap": {
+          "gt_chronic_rm_precision_pct": 66.9,
+          "gt_chronic_rm_precision_ci95": [
+            36.58,
+            89.44
+          ],
+          "empirical_false_spend_ratio_mean": 0.331,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 33.19,
+          "gt_100d_animals_funded_mean": 16.62,
+          "gt_100d_animals_funded_ci95": [
+            9,
+            23
+          ],
+          "gt_100d_chronic_precision_pct": 64.41,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 10.34,
+          "gt_unique_100d_rescuers_reached_mean": 14.52,
+          "gt_cvar10_worst_decile_100d_funded": 8,
+          "gt_censor_free_min_stay_days_funded_mean": 1818.1,
+          "deployed_spend_rm_mean": 9950.5,
+          "escrow_reserve_rm_mean": 49.5,
+          "gt_realized_longstay_rm_covered_mean": 7703.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            4969.5,
+            9407.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 3372.2,
+          "gt_total_pets_funded_mean": 26.28,
+          "mean_lazy_heap_evals": 299.9,
+          "mean_naive_quadratic_evals": 299.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.1543,
+          "wilcoxon_pval_animal_prec_vs_ref": 0.08579,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A5_cluster_ltt_submodular_ours": {
+          "gt_chronic_rm_precision_pct": 64.35,
+          "gt_chronic_rm_precision_ci95": [
+            28.85,
+            90.11
+          ],
+          "empirical_false_spend_ratio_mean": 0.3565,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 30.17,
+          "gt_100d_animals_funded_mean": 9.86,
+          "gt_100d_animals_funded_ci95": [
+            1.68,
+            16.77
+          ],
+          "gt_100d_chronic_precision_pct": 62.54,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 5.34,
+          "gt_unique_100d_rescuers_reached_mean": 9.44,
+          "gt_cvar10_worst_decile_100d_funded": 2.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1074.3,
+          "deployed_spend_rm_mean": 3804.1,
+          "escrow_reserve_rm_mean": 6195.9,
+          "gt_realized_longstay_rm_covered_mean": 2849.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            440.2,
+            4480.1
+          ],
+          "gt_concave_rescuer_welfare_mean": 1738.4,
+          "gt_total_pets_funded_mean": 15.7,
+          "mean_lazy_heap_evals": 19.2,
+          "mean_naive_quadratic_evals": 165.3,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+          "wilcoxon_pval_animal_prec_vs_ref": 0,
+          "wilcoxon_pval_welfare_vs_ref": 0
+        }
+      },
+      "M2_itemized_vet_micro_baskets": {
+        "A1_uniform_random": {
+          "gt_chronic_rm_precision_pct": 26.68,
+          "gt_chronic_rm_precision_ci95": [
+            9.98,
+            39.94
+          ],
+          "empirical_false_spend_ratio_mean": 0.7332,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 9.34,
+          "gt_100d_animals_funded_mean": 34.02,
+          "gt_100d_animals_funded_ci95": [
+            16,
+            47.55
+          ],
+          "gt_100d_chronic_precision_pct": 26.87,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 30.36,
+          "gt_unique_100d_rescuers_reached_mean": 24.78,
+          "gt_cvar10_worst_decile_100d_funded": 14.2,
+          "gt_censor_free_min_stay_days_funded_mean": 4516.4,
+          "deployed_spend_rm_mean": 9992.5,
+          "escrow_reserve_rm_mean": 7.5,
+          "gt_realized_longstay_rm_covered_mean": 4683,
+          "gt_realized_longstay_rm_covered_ci95": [
+            3179.5,
+            5748.8
+          ],
+          "gt_concave_rescuer_welfare_mean": 2951.2,
+          "gt_total_pets_funded_mean": 126.52,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_animal_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A2_visual_popularity": {
+          "gt_chronic_rm_precision_pct": 13.68,
+          "gt_chronic_rm_precision_ci95": [
+            0.84,
+            23.72
+          ],
+          "empirical_false_spend_ratio_mean": 0.8632,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 1.97,
+          "gt_100d_animals_funded_mean": 7.24,
+          "gt_100d_animals_funded_ci95": [
+            1,
+            12
+          ],
+          "gt_100d_chronic_precision_pct": 14.17,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 6.78,
+          "gt_unique_100d_rescuers_reached_mean": 6.06,
+          "gt_cvar10_worst_decile_100d_funded": 1.6,
+          "gt_censor_free_min_stay_days_funded_mean": 1219.6,
+          "deployed_spend_rm_mean": 9993.8,
+          "escrow_reserve_rm_mean": 6.2,
+          "gt_realized_longstay_rm_covered_mean": 3525.3,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1720.8,
+            5220.7
+          ],
+          "gt_concave_rescuer_welfare_mean": 1882.9,
+          "gt_total_pets_funded_mean": 51.22,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_animal_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_welfare_vs_ref": 2.813e-9
+        },
+        "A3_uncalibrated_gbdt_greedy": {
+          "gt_chronic_rm_precision_pct": 52.45,
+          "gt_chronic_rm_precision_ci95": [
+            27.43,
+            70.32
+          ],
+          "empirical_false_spend_ratio_mean": 0.4755,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 26.72,
+          "gt_100d_animals_funded_mean": 35.26,
+          "gt_100d_animals_funded_ci95": [
+            22.23,
+            52.1
+          ],
+          "gt_100d_chronic_precision_pct": 52.75,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 22.8,
+          "gt_unique_100d_rescuers_reached_mean": 24.78,
+          "gt_cvar10_worst_decile_100d_funded": 19.2,
+          "gt_censor_free_min_stay_days_funded_mean": 4020.5,
+          "deployed_spend_rm_mean": 9994.6,
+          "escrow_reserve_rm_mean": 5.4,
+          "gt_realized_longstay_rm_covered_mean": 7016.6,
+          "gt_realized_longstay_rm_covered_ci95": [
+            5439,
+            8305.4
+          ],
+          "gt_concave_rescuer_welfare_mean": 3943.2,
+          "gt_total_pets_funded_mean": 67,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.00006509,
+          "wilcoxon_pval_animal_prec_vs_ref": 0.000008873,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A4_calibrated_modular_greedy": {
+          "gt_chronic_rm_precision_pct": 56.64,
+          "gt_chronic_rm_precision_ci95": [
+            25.55,
+            72.6
+          ],
+          "empirical_false_spend_ratio_mean": 0.4336,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 28.95,
+          "gt_100d_animals_funded_mean": 37.36,
+          "gt_100d_animals_funded_ci95": [
+            24.23,
+            52
+          ],
+          "gt_100d_chronic_precision_pct": 55.87,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 24.54,
+          "gt_unique_100d_rescuers_reached_mean": 29.12,
+          "gt_cvar10_worst_decile_100d_funded": 21.6,
+          "gt_censor_free_min_stay_days_funded_mean": 4187.8,
+          "deployed_spend_rm_mean": 9994.9,
+          "escrow_reserve_rm_mean": 5.1,
+          "gt_realized_longstay_rm_covered_mean": 7177.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            5350.2,
+            8427.1
+          ],
+          "gt_concave_rescuer_welfare_mean": 4338.6,
+          "gt_total_pets_funded_mean": 67.2,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.01369,
+          "wilcoxon_pval_animal_prec_vs_ref": 0.001105,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A4b_calibrated_1tranche_cap": {
+          "gt_chronic_rm_precision_pct": 50.89,
+          "gt_chronic_rm_precision_ci95": [
+            25.08,
+            70.59
+          ],
+          "empirical_false_spend_ratio_mean": 0.4911,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 26.03,
+          "gt_100d_animals_funded_mean": 50.08,
+          "gt_100d_animals_funded_ci95": [
+            33.45,
+            71.32
+          ],
+          "gt_100d_chronic_precision_pct": 51.02,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 34.02,
+          "gt_unique_100d_rescuers_reached_mean": 36.36,
+          "gt_cvar10_worst_decile_100d_funded": 28.4,
+          "gt_censor_free_min_stay_days_funded_mean": 5716.5,
+          "deployed_spend_rm_mean": 9993,
+          "escrow_reserve_rm_mean": 7,
+          "gt_realized_longstay_rm_covered_mean": 6812.7,
+          "gt_realized_longstay_rm_covered_ci95": [
+            5178.8,
+            8074.5
+          ],
+          "gt_concave_rescuer_welfare_mean": 4424.2,
+          "gt_total_pets_funded_mean": 98.22,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.00000186,
+          "wilcoxon_pval_animal_prec_vs_ref": 2.02e-7,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A5_cluster_ltt_submodular_ours": {
+          "gt_chronic_rm_precision_pct": 63.32,
+          "gt_chronic_rm_precision_ci95": [
+            23.02,
+            91.19
+          ],
+          "empirical_false_spend_ratio_mean": 0.3668,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.16,
+          "gt_100d_animals_funded_mean": 14.18,
+          "gt_100d_animals_funded_ci95": [
+            1.68,
+            21.77
+          ],
+          "gt_100d_chronic_precision_pct": 63.36,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 9.36,
+          "gt_unique_100d_rescuers_reached_mean": 12.88,
+          "gt_cvar10_worst_decile_100d_funded": 3.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1542.8,
+          "deployed_spend_rm_mean": 2344.6,
+          "escrow_reserve_rm_mean": 7655.4,
+          "gt_realized_longstay_rm_covered_mean": 1795.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            280,
+            2733
+          ],
+          "gt_concave_rescuer_welfare_mean": 1322.4,
+          "gt_total_pets_funded_mean": 22.34,
+          "mean_lazy_heap_evals": 113.4,
+          "mean_naive_quadratic_evals": 1772.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+          "wilcoxon_pval_animal_prec_vs_ref": 0,
+          "wilcoxon_pval_welfare_vs_ref": 0
+        }
+      },
+      "M3_guardian_circles_copay": {
+        "A1_uniform_random": {
+          "gt_chronic_rm_precision_pct": 26.56,
+          "gt_chronic_rm_precision_ci95": [
+            10.45,
+            42.02
+          ],
+          "empirical_false_spend_ratio_mean": 0.7344,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 11.1,
+          "gt_100d_animals_funded_mean": 42.56,
+          "gt_100d_animals_funded_ci95": [
+            21.45,
+            61.55
+          ],
+          "gt_100d_chronic_precision_pct": 27.21,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 37.24,
+          "gt_unique_100d_rescuers_reached_mean": 29.9,
+          "gt_cvar10_worst_decile_100d_funded": 19.6,
+          "gt_censor_free_min_stay_days_funded_mean": 5663.7,
+          "deployed_spend_rm_mean": 9993.7,
+          "escrow_reserve_rm_mean": 6.3,
+          "gt_realized_longstay_rm_covered_mean": 6362.6,
+          "gt_realized_longstay_rm_covered_ci95": [
+            4946.9,
+            8152.5
+          ],
+          "gt_concave_rescuer_welfare_mean": 3769,
+          "gt_total_pets_funded_mean": 156.5,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_animal_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A2_visual_popularity": {
+          "gt_chronic_rm_precision_pct": 14.46,
+          "gt_chronic_rm_precision_ci95": [
+            3.13,
+            24.24
+          ],
+          "empirical_false_spend_ratio_mean": 0.8554,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 3.58,
+          "gt_100d_animals_funded_mean": 9.46,
+          "gt_100d_animals_funded_ci95": [
+            2,
+            16
+          ],
+          "gt_100d_chronic_precision_pct": 14.88,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 8.9,
+          "gt_unique_100d_rescuers_reached_mean": 7.82,
+          "gt_cvar10_worst_decile_100d_funded": 2.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1567.4,
+          "deployed_spend_rm_mean": 9994.4,
+          "escrow_reserve_rm_mean": 5.6,
+          "gt_realized_longstay_rm_covered_mean": 4590.7,
+          "gt_realized_longstay_rm_covered_ci95": [
+            2709.5,
+            6922.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 2384.7,
+          "gt_total_pets_funded_mean": 63.74,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_animal_prec_vs_ref": 3.553e-15,
+          "wilcoxon_pval_welfare_vs_ref": 1.315e-9
+        },
+        "A3_uncalibrated_gbdt_greedy": {
+          "gt_chronic_rm_precision_pct": 45.03,
+          "gt_chronic_rm_precision_ci95": [
+            24.69,
+            64.18
+          ],
+          "empirical_false_spend_ratio_mean": 0.5497,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 23.14,
+          "gt_100d_animals_funded_mean": 47.54,
+          "gt_100d_animals_funded_ci95": [
+            29.23,
+            71.88
+          ],
+          "gt_100d_chronic_precision_pct": 43.23,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 39.76,
+          "gt_unique_100d_rescuers_reached_mean": 31.74,
+          "gt_cvar10_worst_decile_100d_funded": 25.4,
+          "gt_censor_free_min_stay_days_funded_mean": 5636.4,
+          "deployed_spend_rm_mean": 9995.3,
+          "escrow_reserve_rm_mean": 4.7,
+          "gt_realized_longstay_rm_covered_mean": 9894.5,
+          "gt_realized_longstay_rm_covered_ci95": [
+            7523.6,
+            12468.2
+          ],
+          "gt_concave_rescuer_welfare_mean": 5343.8,
+          "gt_total_pets_funded_mean": 109.96,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.545e-11,
+          "wilcoxon_pval_animal_prec_vs_ref": 5.453e-13,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A4_calibrated_modular_greedy": {
+          "gt_chronic_rm_precision_pct": 50.88,
+          "gt_chronic_rm_precision_ci95": [
+            23.55,
+            65.59
+          ],
+          "empirical_false_spend_ratio_mean": 0.4912,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 25.64,
+          "gt_100d_animals_funded_mean": 49.76,
+          "gt_100d_animals_funded_ci95": [
+            30.23,
+            67.78
+          ],
+          "gt_100d_chronic_precision_pct": 48.44,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 38.7,
+          "gt_unique_100d_rescuers_reached_mean": 37.12,
+          "gt_cvar10_worst_decile_100d_funded": 26,
+          "gt_censor_free_min_stay_days_funded_mean": 5733.8,
+          "deployed_spend_rm_mean": 9993.9,
+          "escrow_reserve_rm_mean": 6.1,
+          "gt_realized_longstay_rm_covered_mean": 9887,
+          "gt_realized_longstay_rm_covered_ci95": [
+            7201.1,
+            11919.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 5824.8,
+          "gt_total_pets_funded_mean": 102.92,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.403e-7,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.147e-10,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A4b_calibrated_1tranche_cap": {
+          "gt_chronic_rm_precision_pct": 42.83,
+          "gt_chronic_rm_precision_ci95": [
+            20.46,
+            61.18
+          ],
+          "empirical_false_spend_ratio_mean": 0.5717,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 20.32,
+          "gt_100d_animals_funded_mean": 61.76,
+          "gt_100d_animals_funded_ci95": [
+            34.67,
+            86.78
+          ],
+          "gt_100d_chronic_precision_pct": 43.91,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 46.46,
+          "gt_unique_100d_rescuers_reached_mean": 43.3,
+          "gt_cvar10_worst_decile_100d_funded": 31.6,
+          "gt_censor_free_min_stay_days_funded_mean": 7272.1,
+          "deployed_spend_rm_mean": 9994.3,
+          "escrow_reserve_rm_mean": 5.7,
+          "gt_realized_longstay_rm_covered_mean": 10016.4,
+          "gt_realized_longstay_rm_covered_ci95": [
+            7656,
+            12466.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 6060.7,
+          "gt_total_pets_funded_mean": 140.68,
+          "mean_lazy_heap_evals": 851.5,
+          "mean_naive_quadratic_evals": 851.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 6.617e-12,
+          "wilcoxon_pval_animal_prec_vs_ref": 2.434e-13,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "A5_cluster_ltt_submodular_ours": {
+          "gt_chronic_rm_precision_pct": 64.41,
+          "gt_chronic_rm_precision_ci95": [
+            23.98,
+            92.56
+          ],
+          "empirical_false_spend_ratio_mean": 0.3559,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.96,
+          "gt_100d_animals_funded_mean": 14.14,
+          "gt_100d_animals_funded_ci95": [
+            1.68,
+            21.77
+          ],
+          "gt_100d_chronic_precision_pct": 63.33,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 9.32,
+          "gt_unique_100d_rescuers_reached_mean": 12.88,
+          "gt_cvar10_worst_decile_100d_funded": 3.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1537.9,
+          "deployed_spend_rm_mean": 2489.1,
+          "escrow_reserve_rm_mean": 7510.9,
+          "gt_realized_longstay_rm_covered_mean": 2523.4,
+          "gt_realized_longstay_rm_covered_ci95": [
+            509.3,
+            3669.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 1691.4,
+          "gt_total_pets_funded_mean": 22.24,
+          "mean_lazy_heap_evals": 125.2,
+          "mean_naive_quadratic_evals": 1791.1,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+          "wilcoxon_pval_animal_prec_vs_ref": 0,
+          "wilcoxon_pval_welfare_vs_ref": 0
+        }
+      }
+    },
+    "stepwise_component_ablation_m2": {
+      "S1_uncalibrated_gbdt_greedy": {
+        "gt_chronic_rm_precision_pct": 52.45,
+        "gt_chronic_rm_precision_ci95": [
+          27.43,
+          70.32
+        ],
+        "empirical_false_spend_ratio_mean": 0.4755,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 26.72,
+        "gt_100d_animals_funded_mean": 35.26,
+        "gt_100d_animals_funded_ci95": [
+          22.23,
+          52.1
+        ],
+        "gt_100d_chronic_precision_pct": 52.75,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 22.8,
+        "gt_unique_100d_rescuers_reached_mean": 24.78,
+        "gt_cvar10_worst_decile_100d_funded": 19.2,
+        "gt_censor_free_min_stay_days_funded_mean": 4020.5,
+        "deployed_spend_rm_mean": 9994.6,
+        "escrow_reserve_rm_mean": 5.4,
+        "gt_realized_longstay_rm_covered_mean": 7016.6,
+        "gt_realized_longstay_rm_covered_ci95": [
+          5439,
+          8305.4
+        ],
+        "gt_concave_rescuer_welfare_mean": 3943.2,
+        "gt_total_pets_funded_mean": 67,
+        "mean_lazy_heap_evals": 851.5,
+        "mean_naive_quadratic_evals": 851.5,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.00006509,
+        "wilcoxon_pval_animal_prec_vs_ref": 0.000008873,
+        "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+      },
+      "S2_plus_cvcbc_multicalibration": {
+        "gt_chronic_rm_precision_pct": 56.64,
+        "gt_chronic_rm_precision_ci95": [
+          25.55,
+          72.6
+        ],
+        "empirical_false_spend_ratio_mean": 0.4336,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 28.95,
+        "gt_100d_animals_funded_mean": 37.36,
+        "gt_100d_animals_funded_ci95": [
+          24.23,
+          52
+        ],
+        "gt_100d_chronic_precision_pct": 55.87,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 24.54,
+        "gt_unique_100d_rescuers_reached_mean": 29.12,
+        "gt_cvar10_worst_decile_100d_funded": 21.6,
+        "gt_censor_free_min_stay_days_funded_mean": 4187.8,
+        "deployed_spend_rm_mean": 9994.9,
+        "escrow_reserve_rm_mean": 5.1,
+        "gt_realized_longstay_rm_covered_mean": 7177.8,
+        "gt_realized_longstay_rm_covered_ci95": [
+          5350.2,
+          8427.1
+        ],
+        "gt_concave_rescuer_welfare_mean": 4338.6,
+        "gt_total_pets_funded_mean": 67.2,
+        "mean_lazy_heap_evals": 851.5,
+        "mean_naive_quadratic_evals": 851.5,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.01369,
+        "wilcoxon_pval_animal_prec_vs_ref": 0.001105,
+        "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+      },
+      "S3_plus_1tranche_per_animal_cap": {
+        "gt_chronic_rm_precision_pct": 50.89,
+        "gt_chronic_rm_precision_ci95": [
+          25.08,
+          70.59
+        ],
+        "empirical_false_spend_ratio_mean": 0.4911,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 26.03,
+        "gt_100d_animals_funded_mean": 50.08,
+        "gt_100d_animals_funded_ci95": [
+          33.45,
+          71.32
+        ],
+        "gt_100d_chronic_precision_pct": 51.02,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 34.02,
+        "gt_unique_100d_rescuers_reached_mean": 36.36,
+        "gt_cvar10_worst_decile_100d_funded": 28.4,
+        "gt_censor_free_min_stay_days_funded_mean": 5716.5,
+        "deployed_spend_rm_mean": 9993,
+        "escrow_reserve_rm_mean": 7,
+        "gt_realized_longstay_rm_covered_mean": 6812.7,
+        "gt_realized_longstay_rm_covered_ci95": [
+          5178.8,
+          8074.5
+        ],
+        "gt_concave_rescuer_welfare_mean": 4424.2,
+        "gt_total_pets_funded_mean": 98.22,
+        "mean_lazy_heap_evals": 851.5,
+        "mean_naive_quadratic_evals": 851.5,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.00000186,
+        "wilcoxon_pval_animal_prec_vs_ref": 2.02e-7,
+        "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+      },
+      "S4_exposure_capped_concave_uncertified": {
+        "gt_chronic_rm_precision_pct": 49.74,
+        "gt_chronic_rm_precision_ci95": [
+          30.13,
+          65.2
+        ],
+        "empirical_false_spend_ratio_mean": 0.5026,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 29.13,
+        "gt_100d_animals_funded_mean": 49.06,
+        "gt_100d_animals_funded_ci95": [
+          9.18,
+          63.32
+        ],
+        "gt_100d_chronic_precision_pct": 48.11,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 35.88,
+        "gt_unique_100d_rescuers_reached_mean": 41.7,
+        "gt_cvar10_worst_decile_100d_funded": 20,
+        "gt_censor_free_min_stay_days_funded_mean": 5599.7,
+        "deployed_spend_rm_mean": 9603.5,
+        "escrow_reserve_rm_mean": 396.5,
+        "gt_realized_longstay_rm_covered_mean": 6314.8,
+        "gt_realized_longstay_rm_covered_ci95": [
+          1190.9,
+          7596.8
+        ],
+        "gt_concave_rescuer_welfare_mean": 4665.8,
+        "gt_total_pets_funded_mean": 100.44,
+        "mean_lazy_heap_evals": 1176.2,
+        "mean_naive_quadratic_evals": 154966,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 6.432e-8,
+        "wilcoxon_pval_animal_prec_vs_ref": 6.861e-9,
+        "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+      },
+      "S5a_optimistic_epistemic_ucb": {
+        "gt_chronic_rm_precision_pct": 49.53,
+        "gt_chronic_rm_precision_ci95": [
+          30.84,
+          64.53
+        ],
+        "empirical_false_spend_ratio_mean": 0.5047,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 28.78,
+        "gt_100d_animals_funded_mean": 49.82,
+        "gt_100d_animals_funded_ci95": [
+          9.18,
+          63.77
+        ],
+        "gt_100d_chronic_precision_pct": 47.37,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 36.7,
+        "gt_unique_100d_rescuers_reached_mean": 42.52,
+        "gt_cvar10_worst_decile_100d_funded": 20.2,
+        "gt_censor_free_min_stay_days_funded_mean": 5707.4,
+        "deployed_spend_rm_mean": 9602.7,
+        "escrow_reserve_rm_mean": 397.3,
+        "gt_realized_longstay_rm_covered_mean": 6311.6,
+        "gt_realized_longstay_rm_covered_ci95": [
+          1203.3,
+          7535.1
+        ],
+        "gt_concave_rescuer_welfare_mean": 4690.6,
+        "gt_total_pets_funded_mean": 103.64,
+        "mean_lazy_heap_evals": 1215.4,
+        "mean_naive_quadratic_evals": 157002,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 4.602e-8,
+        "wilcoxon_pval_animal_prec_vs_ref": 4.257e-9,
+        "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+      },
+      "S5b_optimistic_stay_ucb": {
+        "gt_chronic_rm_precision_pct": 48.28,
+        "gt_chronic_rm_precision_ci95": [
+          27.57,
+          58.76
+        ],
+        "empirical_false_spend_ratio_mean": 0.5172,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.99,
+        "gt_100d_animals_funded_mean": 60.14,
+        "gt_100d_animals_funded_ci95": [
+          30.45,
+          78.78
+        ],
+        "gt_100d_chronic_precision_pct": 43.44,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 44.24,
+        "gt_unique_100d_rescuers_reached_mean": 46.36,
+        "gt_cvar10_worst_decile_100d_funded": 30.2,
+        "gt_censor_free_min_stay_days_funded_mean": 7055.8,
+        "deployed_spend_rm_mean": 9994.8,
+        "escrow_reserve_rm_mean": 5.2,
+        "gt_realized_longstay_rm_covered_mean": 6545.1,
+        "gt_realized_longstay_rm_covered_ci95": [
+          5236.1,
+          7292.8
+        ],
+        "gt_concave_rescuer_welfare_mean": 4780.5,
+        "gt_total_pets_funded_mean": 138.06,
+        "mean_lazy_heap_evals": 1542.9,
+        "mean_naive_quadratic_evals": 179395.6,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 8.008e-10,
+        "wilcoxon_pval_animal_prec_vs_ref": 1.383e-9,
+        "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+      },
+      "S6_cluster_ltt_q052_high_breadth": {
+        "gt_chronic_rm_precision_pct": 54.18,
+        "gt_chronic_rm_precision_ci95": [
+          31.11,
+          72.25
+        ],
+        "empirical_false_spend_ratio_mean": 0.4582,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 30.51,
+        "gt_100d_animals_funded_mean": 38.42,
+        "gt_100d_animals_funded_ci95": [
+          7.15,
+          50.77
+        ],
+        "gt_100d_chronic_precision_pct": 54.42,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 26.78,
+        "gt_unique_100d_rescuers_reached_mean": 32.4,
+        "gt_cvar10_worst_decile_100d_funded": 14.2,
+        "gt_censor_free_min_stay_days_funded_mean": 4297,
+        "deployed_spend_rm_mean": 7560.8,
+        "escrow_reserve_rm_mean": 2439.2,
+        "gt_realized_longstay_rm_covered_mean": 5249.3,
+        "gt_realized_longstay_rm_covered_ci95": [
+          851.1,
+          6914.2
+        ],
+        "gt_concave_rescuer_welfare_mean": 3793.7,
+        "gt_total_pets_funded_mean": 69.84,
+        "mean_lazy_heap_evals": 417,
+        "mean_naive_quadratic_evals": 20086.4,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.000002477,
+        "wilcoxon_pval_animal_prec_vs_ref": 3.433e-7,
+        "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+      },
+      "S6_cluster_ltt_q048_balanced": {
+        "gt_chronic_rm_precision_pct": 59.08,
+        "gt_chronic_rm_precision_ci95": [
+          35.34,
+          78.79
+        ],
+        "empirical_false_spend_ratio_mean": 0.4092,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 33.49,
+        "gt_100d_animals_funded_mean": 28.24,
+        "gt_100d_animals_funded_ci95": [
+          6.25,
+          37
+        ],
+        "gt_100d_chronic_precision_pct": 59.21,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 19.32,
+        "gt_unique_100d_rescuers_reached_mean": 24.52,
+        "gt_cvar10_worst_decile_100d_funded": 10.2,
+        "gt_censor_free_min_stay_days_funded_mean": 3099.3,
+        "deployed_spend_rm_mean": 5034.3,
+        "escrow_reserve_rm_mean": 4965.7,
+        "gt_realized_longstay_rm_covered_mean": 3677.8,
+        "gt_realized_longstay_rm_covered_ci95": [
+          553,
+          5029.1
+        ],
+        "gt_concave_rescuer_welfare_mean": 2678.7,
+        "gt_total_pets_funded_mean": 47.24,
+        "mean_lazy_heap_evals": 266.1,
+        "mean_naive_quadratic_evals": 8616.3,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.00289,
+        "wilcoxon_pval_animal_prec_vs_ref": 0.002621,
+        "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+      },
+      "S6_cluster_ltt_q045_ours": {
+        "gt_chronic_rm_precision_pct": 63.32,
+        "gt_chronic_rm_precision_ci95": [
+          23.02,
+          91.19
+        ],
+        "empirical_false_spend_ratio_mean": 0.3668,
+        "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.16,
+        "gt_100d_animals_funded_mean": 14.18,
+        "gt_100d_animals_funded_ci95": [
+          1.68,
+          21.77
+        ],
+        "gt_100d_chronic_precision_pct": 63.36,
+        "gt_unvacc_or_unsteril_100d_funded_mean": 9.36,
+        "gt_unique_100d_rescuers_reached_mean": 12.88,
+        "gt_cvar10_worst_decile_100d_funded": 3.8,
+        "gt_censor_free_min_stay_days_funded_mean": 1542.8,
+        "deployed_spend_rm_mean": 2344.6,
+        "escrow_reserve_rm_mean": 7655.4,
+        "gt_realized_longstay_rm_covered_mean": 1795.8,
+        "gt_realized_longstay_rm_covered_ci95": [
+          280,
+          2733
+        ],
+        "gt_concave_rescuer_welfare_mean": 1322.4,
+        "gt_total_pets_funded_mean": 22.34,
+        "mean_lazy_heap_evals": 113.4,
+        "mean_naive_quadratic_evals": 1772.9,
+        "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+        "wilcoxon_pval_animal_prec_vs_ref": 0,
+        "wilcoxon_pval_welfare_vs_ref": 0
+      }
+    },
+    "pareto_frontier_by_q": {
+      "M2_itemized_vet_micro_baskets": {
+        "q_0.42": {
+          "target_false_spend_q": 0.42,
+          "certified_min_chronic_rm_pct": 58,
+          "gt_chronic_rm_precision_pct": 70.69,
+          "gt_chronic_rm_precision_ci95": [
+            9.26,
+            100
+          ],
+          "empirical_false_spend_ratio_mean": 0.2931,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 16.97,
+          "gt_100d_animals_funded_mean": 4.98,
+          "gt_100d_animals_funded_ci95": [
+            1,
+            11.55
+          ],
+          "gt_100d_chronic_precision_pct": 69.42,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 3.16,
+          "gt_unique_100d_rescuers_reached_mean": 4.62,
+          "gt_cvar10_worst_decile_100d_funded": 0.8,
+          "gt_censor_free_min_stay_days_funded_mean": 530.5,
+          "deployed_spend_rm_mean": 749.6,
+          "escrow_reserve_rm_mean": 9250.4,
+          "gt_realized_longstay_rm_covered_mean": 595,
+          "gt_realized_longstay_rm_covered_ci95": [
+            52.9,
+            1226.5
+          ],
+          "gt_concave_rescuer_welfare_mean": 438.4,
+          "gt_total_pets_funded_mean": 7.2,
+          "mean_lazy_heap_evals": 35.6,
+          "mean_naive_quadratic_evals": 202.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.433e-7,
+          "wilcoxon_pval_animal_prec_vs_ref": 2.331e-8,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "q_0.45": {
+          "target_false_spend_q": 0.45,
+          "certified_min_chronic_rm_pct": 55,
+          "gt_chronic_rm_precision_pct": 63.32,
+          "gt_chronic_rm_precision_ci95": [
+            23.02,
+            91.19
+          ],
+          "empirical_false_spend_ratio_mean": 0.3668,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.16,
+          "gt_100d_animals_funded_mean": 14.18,
+          "gt_100d_animals_funded_ci95": [
+            1.68,
+            21.77
+          ],
+          "gt_100d_chronic_precision_pct": 63.36,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 9.36,
+          "gt_unique_100d_rescuers_reached_mean": 12.88,
+          "gt_cvar10_worst_decile_100d_funded": 3.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1542.8,
+          "deployed_spend_rm_mean": 2344.6,
+          "escrow_reserve_rm_mean": 7655.4,
+          "gt_realized_longstay_rm_covered_mean": 1795.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            280,
+            2733
+          ],
+          "gt_concave_rescuer_welfare_mean": 1322.4,
+          "gt_total_pets_funded_mean": 22.34,
+          "mean_lazy_heap_evals": 113.4,
+          "mean_naive_quadratic_evals": 1772.9,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 6.432e-8,
+          "wilcoxon_pval_animal_prec_vs_ref": 6.861e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+        },
+        "q_0.48": {
+          "target_false_spend_q": 0.48,
+          "certified_min_chronic_rm_pct": 52,
+          "gt_chronic_rm_precision_pct": 59.08,
+          "gt_chronic_rm_precision_ci95": [
+            35.34,
+            78.79
+          ],
+          "empirical_false_spend_ratio_mean": 0.4092,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 33.49,
+          "gt_100d_animals_funded_mean": 28.24,
+          "gt_100d_animals_funded_ci95": [
+            6.25,
+            37
+          ],
+          "gt_100d_chronic_precision_pct": 59.21,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 19.32,
+          "gt_unique_100d_rescuers_reached_mean": 24.52,
+          "gt_cvar10_worst_decile_100d_funded": 10.2,
+          "gt_censor_free_min_stay_days_funded_mean": 3099.3,
+          "deployed_spend_rm_mean": 5034.3,
+          "escrow_reserve_rm_mean": 4965.7,
+          "gt_realized_longstay_rm_covered_mean": 3677.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            553,
+            5029.1
+          ],
+          "gt_concave_rescuer_welfare_mean": 2678.7,
+          "gt_total_pets_funded_mean": 47.24,
+          "mean_lazy_heap_evals": 266.1,
+          "mean_naive_quadratic_evals": 8616.3,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 3.258e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 3.468e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.631e-9
+        },
+        "q_0.52": {
+          "target_false_spend_q": 0.52,
+          "certified_min_chronic_rm_pct": 48,
+          "gt_chronic_rm_precision_pct": 54.18,
+          "gt_chronic_rm_precision_ci95": [
+            31.11,
+            72.25
+          ],
+          "empirical_false_spend_ratio_mean": 0.4582,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 30.51,
+          "gt_100d_animals_funded_mean": 38.42,
+          "gt_100d_animals_funded_ci95": [
+            7.15,
+            50.77
+          ],
+          "gt_100d_chronic_precision_pct": 54.42,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 26.78,
+          "gt_unique_100d_rescuers_reached_mean": 32.4,
+          "gt_cvar10_worst_decile_100d_funded": 14.2,
+          "gt_censor_free_min_stay_days_funded_mean": 4297,
+          "deployed_spend_rm_mean": 7560.8,
+          "escrow_reserve_rm_mean": 2439.2,
+          "gt_realized_longstay_rm_covered_mean": 5249.3,
+          "gt_realized_longstay_rm_covered_ci95": [
+            851.1,
+            6914.2
+          ],
+          "gt_concave_rescuer_welfare_mean": 3793.7,
+          "gt_total_pets_funded_mean": 69.84,
+          "mean_lazy_heap_evals": 417,
+          "mean_naive_quadratic_evals": 20086.4,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.784e-7,
+          "wilcoxon_pval_animal_prec_vs_ref": 4.728e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.631e-9
+        },
+        "q_0.58": {
+          "target_false_spend_q": 0.58,
+          "certified_min_chronic_rm_pct": 42,
+          "gt_chronic_rm_precision_pct": 50.25,
+          "gt_chronic_rm_precision_ci95": [
+            30.64,
+            66.24
+          ],
+          "empirical_false_spend_ratio_mean": 0.4975,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 30.02,
+          "gt_100d_animals_funded_mean": 47.62,
+          "gt_100d_animals_funded_ci95": [
+            8.5,
+            61.32
+          ],
+          "gt_100d_chronic_precision_pct": 49.52,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 34.56,
+          "gt_unique_100d_rescuers_reached_mean": 40.2,
+          "gt_cvar10_worst_decile_100d_funded": 18,
+          "gt_censor_free_min_stay_days_funded_mean": 5413.2,
+          "deployed_spend_rm_mean": 9468.9,
+          "escrow_reserve_rm_mean": 531.1,
+          "gt_realized_longstay_rm_covered_mean": 6294,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1072.8,
+            7666.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 4619.1,
+          "gt_total_pets_funded_mean": 94.88,
+          "mean_lazy_heap_evals": 635,
+          "mean_naive_quadratic_evals": 46465.5,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0.1071,
+          "wilcoxon_pval_animal_prec_vs_ref": 6.815e-7,
+          "wilcoxon_pval_welfare_vs_ref": 0.003991
+        },
+        "q_1.00": {
+          "target_false_spend_q": 1,
+          "certified_min_chronic_rm_pct": 0,
+          "gt_chronic_rm_precision_pct": 49.74,
+          "gt_chronic_rm_precision_ci95": [
+            30.13,
+            65.2
+          ],
+          "empirical_false_spend_ratio_mean": 0.5026,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 29.13,
+          "gt_100d_animals_funded_mean": 49.06,
+          "gt_100d_animals_funded_ci95": [
+            9.18,
+            63.32
+          ],
+          "gt_100d_chronic_precision_pct": 48.11,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 35.88,
+          "gt_unique_100d_rescuers_reached_mean": 41.7,
+          "gt_cvar10_worst_decile_100d_funded": 20,
+          "gt_censor_free_min_stay_days_funded_mean": 5599.7,
+          "deployed_spend_rm_mean": 9603.5,
+          "escrow_reserve_rm_mean": 396.5,
+          "gt_realized_longstay_rm_covered_mean": 6314.8,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1190.9,
+            7596.8
+          ],
+          "gt_concave_rescuer_welfare_mean": 4665.8,
+          "gt_total_pets_funded_mean": 100.44,
+          "mean_lazy_heap_evals": 1176.2,
+          "mean_naive_quadratic_evals": 154966,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+          "wilcoxon_pval_animal_prec_vs_ref": 0,
+          "wilcoxon_pval_welfare_vs_ref": 0
+        }
+      },
+      "M3_guardian_circles_copay": {
+        "q_0.42": {
+          "target_false_spend_q": 0.42,
+          "certified_min_chronic_rm_pct": 58,
+          "gt_chronic_rm_precision_pct": 71.15,
+          "gt_chronic_rm_precision_ci95": [
+            12.28,
+            100
+          ],
+          "empirical_false_spend_ratio_mean": 0.2885,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 21.71,
+          "gt_100d_animals_funded_mean": 4.98,
+          "gt_100d_animals_funded_ci95": [
+            1,
+            11.55
+          ],
+          "gt_100d_chronic_precision_pct": 69.25,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 3.16,
+          "gt_unique_100d_rescuers_reached_mean": 4.62,
+          "gt_cvar10_worst_decile_100d_funded": 0.8,
+          "gt_censor_free_min_stay_days_funded_mean": 530.6,
+          "deployed_spend_rm_mean": 779.6,
+          "escrow_reserve_rm_mean": 9220.4,
+          "gt_realized_longstay_rm_covered_mean": 809.7,
+          "gt_realized_longstay_rm_covered_ci95": [
+            86.6,
+            1579.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 546.1,
+          "gt_total_pets_funded_mean": 7.22,
+          "mean_lazy_heap_evals": 39,
+          "mean_naive_quadratic_evals": 204,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 2.079e-8,
+          "wilcoxon_pval_animal_prec_vs_ref": 4.52e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.776e-15
+        },
+        "q_0.45": {
+          "target_false_spend_q": 0.45,
+          "certified_min_chronic_rm_pct": 55,
+          "gt_chronic_rm_precision_pct": 64.41,
+          "gt_chronic_rm_precision_ci95": [
+            23.98,
+            92.56
+          ],
+          "empirical_false_spend_ratio_mean": 0.3559,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.96,
+          "gt_100d_animals_funded_mean": 14.14,
+          "gt_100d_animals_funded_ci95": [
+            1.68,
+            21.77
+          ],
+          "gt_100d_chronic_precision_pct": 63.33,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 9.32,
+          "gt_unique_100d_rescuers_reached_mean": 12.88,
+          "gt_cvar10_worst_decile_100d_funded": 3.8,
+          "gt_censor_free_min_stay_days_funded_mean": 1537.9,
+          "deployed_spend_rm_mean": 2489.1,
+          "escrow_reserve_rm_mean": 7510.9,
+          "gt_realized_longstay_rm_covered_mean": 2523.4,
+          "gt_realized_longstay_rm_covered_ci95": [
+            509.3,
+            3669.9
+          ],
+          "gt_concave_rescuer_welfare_mean": 1691.4,
+          "gt_total_pets_funded_mean": 22.24,
+          "mean_lazy_heap_evals": 125.2,
+          "mean_naive_quadratic_evals": 1791.1,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 5.409e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.513e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.11e-9
+        },
+        "q_0.48": {
+          "target_false_spend_q": 0.48,
+          "certified_min_chronic_rm_pct": 52,
+          "gt_chronic_rm_precision_pct": 59.51,
+          "gt_chronic_rm_precision_ci95": [
+            39.89,
+            76.89
+          ],
+          "empirical_false_spend_ratio_mean": 0.4049,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 34.47,
+          "gt_100d_animals_funded_mean": 27.8,
+          "gt_100d_animals_funded_ci95": [
+            5.48,
+            37
+          ],
+          "gt_100d_chronic_precision_pct": 59.33,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 19.24,
+          "gt_unique_100d_rescuers_reached_mean": 24.52,
+          "gt_cvar10_worst_decile_100d_funded": 10,
+          "gt_censor_free_min_stay_days_funded_mean": 3048.9,
+          "deployed_spend_rm_mean": 5227.4,
+          "escrow_reserve_rm_mean": 4772.6,
+          "gt_realized_longstay_rm_covered_mean": 5088.6,
+          "gt_realized_longstay_rm_covered_ci95": [
+            800.6,
+            6706.6
+          ],
+          "gt_concave_rescuer_welfare_mean": 3388.5,
+          "gt_total_pets_funded_mean": 46.5,
+          "mean_lazy_heap_evals": 282.9,
+          "mean_naive_quadratic_evals": 8732.8,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.257e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.337e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.181e-9
+        },
+        "q_0.52": {
+          "target_false_spend_q": 0.52,
+          "certified_min_chronic_rm_pct": 48,
+          "gt_chronic_rm_precision_pct": 53.54,
+          "gt_chronic_rm_precision_ci95": [
+            24.16,
+            67.45
+          ],
+          "empirical_false_spend_ratio_mean": 0.4646,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.77,
+          "gt_100d_animals_funded_mean": 37.46,
+          "gt_100d_animals_funded_ci95": [
+            4.83,
+            49.77
+          ],
+          "gt_100d_chronic_precision_pct": 53.62,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 26.56,
+          "gt_unique_100d_rescuers_reached_mean": 32.38,
+          "gt_cvar10_worst_decile_100d_funded": 13.6,
+          "gt_censor_free_min_stay_days_funded_mean": 4188.8,
+          "deployed_spend_rm_mean": 7737.6,
+          "escrow_reserve_rm_mean": 2262.4,
+          "gt_realized_longstay_rm_covered_mean": 7216.9,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1122.4,
+            9217
+          ],
+          "gt_concave_rescuer_welfare_mean": 4782.1,
+          "gt_total_pets_funded_mean": 68.3,
+          "mean_lazy_heap_evals": 439.6,
+          "mean_naive_quadratic_evals": 20336.8,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.972e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.631e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.631e-9
+        },
+        "q_0.58": {
+          "target_false_spend_q": 0.58,
+          "certified_min_chronic_rm_pct": 42,
+          "gt_chronic_rm_precision_pct": 49.08,
+          "gt_chronic_rm_precision_ci95": [
+            24.4,
+            61.28
+          ],
+          "empirical_false_spend_ratio_mean": 0.5092,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 27.73,
+          "gt_100d_animals_funded_mean": 47.36,
+          "gt_100d_animals_funded_ci95": [
+            6.18,
+            61
+          ],
+          "gt_100d_chronic_precision_pct": 47.65,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 35.5,
+          "gt_unique_100d_rescuers_reached_mean": 40.8,
+          "gt_cvar10_worst_decile_100d_funded": 17,
+          "gt_censor_free_min_stay_days_funded_mean": 5408.9,
+          "deployed_spend_rm_mean": 9466.5,
+          "escrow_reserve_rm_mean": 533.5,
+          "gt_realized_longstay_rm_covered_mean": 8847.7,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1546.5,
+            10807.1
+          ],
+          "gt_concave_rescuer_welfare_mean": 6010.5,
+          "gt_total_pets_funded_mean": 96.94,
+          "mean_lazy_heap_evals": 639.9,
+          "mean_naive_quadratic_evals": 42889.1,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 1.738e-9,
+          "wilcoxon_pval_animal_prec_vs_ref": 1.738e-9,
+          "wilcoxon_pval_welfare_vs_ref": 1.253e-8
+        },
+        "q_1.00": {
+          "target_false_spend_q": 1,
+          "certified_min_chronic_rm_pct": 0,
+          "gt_chronic_rm_precision_pct": 45.63,
+          "gt_chronic_rm_precision_ci95": [
+            24.11,
+            58.04
+          ],
+          "empirical_false_spend_ratio_mean": 0.5437,
+          "gt_cvar10_worst_decile_chronic_rm_precision_pct": 25.7,
+          "gt_100d_animals_funded_mean": 49.76,
+          "gt_100d_animals_funded_ci95": [
+            6.85,
+            64.88
+          ],
+          "gt_100d_chronic_precision_pct": 43.99,
+          "gt_unvacc_or_unsteril_100d_funded_mean": 38.78,
+          "gt_unique_100d_rescuers_reached_mean": 43.88,
+          "gt_cvar10_worst_decile_100d_funded": 19.4,
+          "gt_censor_free_min_stay_days_funded_mean": 5754.4,
+          "deployed_spend_rm_mean": 9594,
+          "escrow_reserve_rm_mean": 406,
+          "gt_realized_longstay_rm_covered_mean": 9036.4,
+          "gt_realized_longstay_rm_covered_ci95": [
+            1877.3,
+            10673.8
+          ],
+          "gt_concave_rescuer_welfare_mean": 6310.7,
+          "gt_total_pets_funded_mean": 110.1,
+          "mean_lazy_heap_evals": 1137.8,
+          "mean_naive_quadratic_evals": 124044.3,
+          "wilcoxon_pval_chronic_rm_prec_vs_ref": 0,
+          "wilcoxon_pval_animal_prec_vs_ref": 0,
+          "wilcoxon_pval_welfare_vs_ref": 0
+        }
+      }
+    },
+    "decisive_cluster_ltt_gain_vs_uncertified_s4_m2_rm_prec_pp": 13.58,
+    "decisive_cluster_ltt_gain_vs_uncertified_s4_m3_rm_prec_pp": 18.78,
+    "high_breadth_q052_lift_vs_popularity_m2_100d_funded_pct": 430.7
+  },
+  "model4_anomaly_and_anti_abuse": {
+    "n_genuine_listings": 14993,
+    "n_synthetic_adversarial_listings": 2040,
+    "adversarial_prevalence_pct": 11.98,
+    "natural_train_csv_outlier_audit": {
+      "real_duplicate_descriptions_count": 842,
+      "real_unverified_high_fee_ge400_count": 37,
+      "real_zero_photo_fee_ge100_count": 27,
+      "oneclass_top2pct_capture_on_unverified_high_fee_pct": 75.68,
+      "oneclass_top2pct_capture_on_zero_photo_fee_pct": 44.44
+    },
+    "genuine_vet_recovery_rm80_150_fpr_pct": 0,
+    "zero_fee_rm0_scam_recall_pct": 92.58,
+    "progression": {
+      "v1_genuine_only_oneclass_tail": {
+        "roc_auc": 0.98322,
+        "pr_auc": 0.83647,
+        "operating_threshold": 0.66341,
+        "genuine_rescuer_fpr_pct": 1.514,
+        "recall_at_lt_2pct_fpr": 0.63333,
+        "recall_at_1pct_fpr": 0.40686,
+        "precision_at_operating_point": 0.85056
+      },
+      "v1_unsupervised_isolation_forest": {
+        "roc_auc": 0.96071,
+        "pr_auc": 0.81925,
+        "operating_threshold": 0.614166,
+        "genuine_rescuer_fpr_pct": 1.501,
+        "recall_at_lt_2pct_fpr": 0.53725,
+        "recall_at_1pct_fpr": 0.49069,
+        "precision_at_operating_point": 0.82967
+      },
+      "v2_supervised_monotone_hgb_only": {
+        "roc_auc": 0.99839,
+        "pr_auc": 0.98886,
+        "operating_threshold": 0.640561,
+        "genuine_rescuer_fpr_pct": 1.501,
+        "recall_at_lt_2pct_fpr": 0.95049,
+        "recall_at_1pct_fpr": 0.93971,
+        "precision_at_operating_point": 0.89603
+      },
+      "v2_pawbridge_hybrid_oneclass_hgb": {
+        "roc_auc": 0.99818,
+        "pr_auc": 0.9869,
+        "operating_threshold": 0.512102,
+        "genuine_rescuer_fpr_pct": 1.534,
+        "recall_at_lt_2pct_fpr": 0.96078,
+        "recall_at_1pct_fpr": 0.94804,
+        "precision_at_operating_point": 0.89498
+      }
+    },
+    "loao_zero_shot_generalization": {
+      "per_unseen_family": {
+        "F1_zero_fee_phantom_injury": {
+          "n_unseen_attack_samples": 612,
+          "oneclass_only_recall_at_1_5pct_fpr": 0.4739,
+          "supervised_hgb_only_recall_at_1_5pct_fpr": 1,
+          "pawbridge_hybrid_recall_at_1_5pct_fpr": 1
+        },
+        "F2_mass_litter_bot_spam": {
+          "n_unseen_attack_samples": 408,
+          "oneclass_only_recall_at_1_5pct_fpr": 0.6176,
+          "supervised_hgb_only_recall_at_1_5pct_fpr": 0.6936,
+          "pawbridge_hybrid_recall_at_1_5pct_fpr": 0.6936
+        },
+        "F3_commercial_breeder_fee_inflation": {
+          "n_unseen_attack_samples": 510,
+          "oneclass_only_recall_at_1_5pct_fpr": 1,
+          "supervised_hgb_only_recall_at_1_5pct_fpr": 0.4216,
+          "pawbridge_hybrid_recall_at_1_5pct_fpr": 0.749
+        },
+        "F4_biological_reimbursement_contradiction": {
+          "n_unseen_attack_samples": 204,
+          "oneclass_only_recall_at_1_5pct_fpr": 1,
+          "supervised_hgb_only_recall_at_1_5pct_fpr": 1,
+          "pawbridge_hybrid_recall_at_1_5pct_fpr": 1
+        },
+        "F5_unsolicited_zero_evidence_tail": {
+          "n_unseen_attack_samples": 306,
+          "oneclass_only_recall_at_1_5pct_fpr": 0.219,
+          "supervised_hgb_only_recall_at_1_5pct_fpr": 0.0261,
+          "pawbridge_hybrid_recall_at_1_5pct_fpr": 0.2353
+        }
+      },
+      "mean_zero_shot_recall_oneclass": 0.6621,
+      "mean_zero_shot_recall_supervised_hgb": 0.6283,
+      "mean_zero_shot_recall_pawbridge_hybrid": 0.7356
+    },
+    "white_box_adaptive_evasion_curve": {
+      "epsilon_0": {
+        "description": "Unmodified scam listings",
+        "oneclass_recall_at_lt_2pct_fpr": 0.707,
+        "pawbridge_hybrid_recall_at_lt_2pct_fpr": 1
+      },
+      "epsilon_1": {
+        "description": "100% white-box keyword stripping & synonym substitution",
+        "oneclass_recall_at_lt_2pct_fpr": 0.4544,
+        "pawbridge_hybrid_recall_at_lt_2pct_fpr": 0.5242
+      },
+      "epsilon_2": {
+        "description": "Keyword stripping + 20-word warm rescue story padding",
+        "oneclass_recall_at_lt_2pct_fpr": 0.3818,
+        "pawbridge_hybrid_recall_at_lt_2pct_fpr": 0.5231
+      },
+      "epsilon_3": {
+        "description": "Full lexical evasion + fee threshold gaming (capped <= RM 280)",
+        "oneclass_recall_at_lt_2pct_fpr": 0.233,
+        "pawbridge_hybrid_recall_at_lt_2pct_fpr": 0.3806
+      }
+    }
+  },
+  "model5_zero_cost_unit_economics": {
+    "fx_rate_myr_per_usd": 4.45,
+    "fx_rate_usd_per_myr": 0.2247191,
+    "pawbridge_monthly_hosting_cost_per_1k_mau_usd": 0,
+    "pawbridge_monthly_hosting_cost_per_1k_mau_rm": 0,
+    "pawbridge_monthly_inference_cost_per_1k_mau_usd": 0,
+    "pawbridge_monthly_inference_cost_per_1k_mau_rm": 0,
+    "pawbridge_total_tech_cost_per_1k_mau_usd": 0,
+    "pawbridge_total_tech_cost_per_1k_mau_rm": 0,
+    "budget_flash_vlm_benchmark_cost_per_1k_mau_usd": 6.35,
+    "budget_flash_vlm_benchmark_cost_per_1k_mau_rm": 28.26,
+    "cloud_llm_benchmark_cost_per_1k_mau_usd": 79,
+    "cloud_llm_benchmark_cost_per_1k_mau_rm": 351.55,
+    "token_pricing_specification": {
+      "sessions_per_mau_per_month": 1.5,
+      "listing_views_per_session": 3,
+      "listing_views_per_1k_mau_per_month": 4500,
+      "budget_flash_vlm_exact_formula": "$5.00/mo KV store + Views * (1,000 in * $0.15/1M + 250 out * $0.60/1M) = $5.00 + $0.0003 * Views ($6.35 at 1k MAU = 4,500 views)",
+      "budget_flash_vlm_cost_per_view_usd": 0.0003,
+      "budget_flash_vlm_monthly_floor_usd": 5,
+      "frontier_3agent_chain_exact_formula": "$25.00/mo container/DB + Views * 3 calls * (800 in * $2.50/1M + 200 out * $10.00/1M) = $25.00 + $0.0120 * Views ($79.00 at 1k MAU = 4,500 views / 13,500 API calls)",
+      "frontier_3agent_calls_per_view": 3,
+      "frontier_3agent_calls_per_1k_mau": 13500,
+      "frontier_3agent_cost_per_view_usd": 0.012,
+      "frontier_3agent_monthly_floor_usd": 25,
+      "viral_zero_donation_spike_100k_views_pawbridge_usd": 0,
+      "viral_zero_donation_spike_100k_views_flash_vlm_usd": 35,
+      "viral_zero_donation_spike_100k_views_flash_vlm_rm": 155.75,
+      "viral_zero_donation_spike_100k_views_frontier_chain_usd": 1225,
+      "viral_zero_donation_spike_100k_views_frontier_chain_rm": 5451.25,
+      "viral_100k_mau_450k_views_flash_vlm_usd": 140,
+      "viral_100k_mau_450k_views_frontier_chain_usd": 5425
+    },
+    "micro_donation_fee_trap_example": {
+      "rm16_guardian_share_duitnow_fee_pct": 0,
+      "rm16_guardian_share_toyyibpay_rm1_fee_pct": 6.25,
+      "rm80_batched_circle_toyyibpay_rm1_fee_pct": 1.25,
+      "rm16_guardian_share_stripe_card_fee_pct": 9.25
+    },
+    "disbursement_split_policy": {
+      "verified_shelter_or_vet_escrow_pct": 92,
+      "petfinder_platform_sustainability_tip_optional_pct": 5,
+      "emergency_medical_reserve_pool_pct": 3
+    },
+    "scenarios_per_1000_mau": {
+      "conservative": {
+        "mean_care_basket_conversion_pct": 0.75,
+        "mean_twin_pass_conversion_pct": 0.25,
+        "sponsor_matching_cap_rm": 0,
+        "sponsor_matching_cap_usd": 0,
+        "mean_transactions_per_1k_mau": 9.96,
+        "rails": {
+          "duitnow_charity_qr": {
+            "gross_raised_rm_mean": 236.26,
+            "gross_raised_usd_mean": 53.09,
+            "gateway_fees_rm_mean": 0,
+            "gateway_fees_usd_mean": 0,
+            "effective_fee_pct": 0,
+            "pawbridge_net_to_shelters_rm_mean": 236.26,
+            "pawbridge_net_to_shelters_usd_mean": 53.09,
+            "pawbridge_net_rm_p05_p95": [
+              94.42,
+              408.43
+            ],
+            "budget_flash_vlm_net_rm_mean": 208,
+            "budget_flash_vlm_net_usd_mean": 46.74,
+            "cloud_llm_wrapper_net_rm_mean": -115.29,
+            "cloud_llm_wrapper_net_usd_mean": -25.91,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 67.5
+          },
+          "toyyibpay_fpx": {
+            "gross_raised_rm_mean": 236.26,
+            "gross_raised_usd_mean": 53.09,
+            "gateway_fees_rm_mean": 9.96,
+            "gateway_fees_usd_mean": 2.24,
+            "effective_fee_pct": 4.22,
+            "pawbridge_net_to_shelters_rm_mean": 226.3,
+            "pawbridge_net_to_shelters_usd_mean": 50.85,
+            "pawbridge_net_rm_p05_p95": [
+              88.86,
+              393.86
+            ],
+            "budget_flash_vlm_net_rm_mean": 198.04,
+            "budget_flash_vlm_net_usd_mean": 44.5,
+            "cloud_llm_wrapper_net_rm_mean": -125.25,
+            "cloud_llm_wrapper_net_usd_mean": -28.15,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 64.7
+          },
+          "card_stripe_my": {
+            "gross_raised_rm_mean": 236.26,
+            "gross_raised_usd_mean": 53.09,
+            "gateway_fees_rm_mean": 17.05,
+            "gateway_fees_usd_mean": 3.83,
+            "effective_fee_pct": 7.22,
+            "pawbridge_net_to_shelters_rm_mean": 219.21,
+            "pawbridge_net_to_shelters_usd_mean": 49.26,
+            "pawbridge_net_rm_p05_p95": [
+              86.04,
+              381.68
+            ],
+            "budget_flash_vlm_net_rm_mean": 190.95,
+            "budget_flash_vlm_net_usd_mean": 42.91,
+            "cloud_llm_wrapper_net_rm_mean": -132.34,
+            "cloud_llm_wrapper_net_usd_mean": -29.74,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 62.6
+          }
+        }
+      },
+      "base": {
+        "mean_care_basket_conversion_pct": 1.8,
+        "mean_twin_pass_conversion_pct": 0.6,
+        "sponsor_matching_cap_rm": 300,
+        "sponsor_matching_cap_usd": 67.42,
+        "mean_transactions_per_1k_mau": 24.1,
+        "rails": {
+          "duitnow_charity_qr": {
+            "gross_raised_rm_mean": 748.82,
+            "gross_raised_usd_mean": 168.28,
+            "gateway_fees_rm_mean": 0,
+            "gateway_fees_usd_mean": 0,
+            "effective_fee_pct": 0,
+            "pawbridge_net_to_shelters_rm_mean": 748.82,
+            "pawbridge_net_to_shelters_usd_mean": 168.28,
+            "pawbridge_net_rm_p05_p95": [
+              433.07,
+              1111.53
+            ],
+            "budget_flash_vlm_net_rm_mean": 720.56,
+            "budget_flash_vlm_net_usd_mean": 161.92,
+            "cloud_llm_wrapper_net_rm_mean": 397.27,
+            "cloud_llm_wrapper_net_usd_mean": 89.28,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 213.9
+          },
+          "toyyibpay_fpx": {
+            "gross_raised_rm_mean": 748.82,
+            "gross_raised_usd_mean": 168.28,
+            "gateway_fees_rm_mean": 24.1,
+            "gateway_fees_usd_mean": 5.42,
+            "effective_fee_pct": 3.22,
+            "pawbridge_net_to_shelters_rm_mean": 724.73,
+            "pawbridge_net_to_shelters_usd_mean": 162.86,
+            "pawbridge_net_rm_p05_p95": [
+              415.88,
+              1080.46
+            ],
+            "budget_flash_vlm_net_rm_mean": 696.47,
+            "budget_flash_vlm_net_usd_mean": 156.51,
+            "cloud_llm_wrapper_net_rm_mean": 373.18,
+            "cloud_llm_wrapper_net_usd_mean": 83.86,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 207.1
+          },
+          "card_stripe_my": {
+            "gross_raised_rm_mean": 748.82,
+            "gross_raised_usd_mean": 168.28,
+            "gateway_fees_rm_mean": 41.29,
+            "gateway_fees_usd_mean": 9.28,
+            "effective_fee_pct": 5.51,
+            "pawbridge_net_to_shelters_rm_mean": 707.54,
+            "pawbridge_net_to_shelters_usd_mean": 159,
+            "pawbridge_net_rm_p05_p95": [
+              405.81,
+              1055.01
+            ],
+            "budget_flash_vlm_net_rm_mean": 679.28,
+            "budget_flash_vlm_net_usd_mean": 152.65,
+            "cloud_llm_wrapper_net_rm_mean": 355.99,
+            "cloud_llm_wrapper_net_usd_mean": 80,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 202.2
+          }
+        }
+      },
+      "optimistic": {
+        "mean_care_basket_conversion_pct": 3.5,
+        "mean_twin_pass_conversion_pct": 1.2,
+        "sponsor_matching_cap_rm": 750,
+        "sponsor_matching_cap_usd": 168.54,
+        "mean_transactions_per_1k_mau": 46.98,
+        "rails": {
+          "duitnow_charity_qr": {
+            "gross_raised_rm_mean": 1454.24,
+            "gross_raised_usd_mean": 326.8,
+            "gateway_fees_rm_mean": 0,
+            "gateway_fees_usd_mean": 0,
+            "effective_fee_pct": 0,
+            "pawbridge_net_to_shelters_rm_mean": 1454.24,
+            "pawbridge_net_to_shelters_usd_mean": 326.8,
+            "pawbridge_net_rm_p05_p95": [
+              1012.67,
+              1931.97
+            ],
+            "budget_flash_vlm_net_rm_mean": 1425.98,
+            "budget_flash_vlm_net_usd_mean": 320.45,
+            "cloud_llm_wrapper_net_rm_mean": 1102.69,
+            "cloud_llm_wrapper_net_usd_mean": 247.8,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 415.5
+          },
+          "toyyibpay_fpx": {
+            "gross_raised_rm_mean": 1454.24,
+            "gross_raised_usd_mean": 326.8,
+            "gateway_fees_rm_mean": 46.98,
+            "gateway_fees_usd_mean": 10.56,
+            "effective_fee_pct": 3.23,
+            "pawbridge_net_to_shelters_rm_mean": 1407.26,
+            "pawbridge_net_to_shelters_usd_mean": 316.24,
+            "pawbridge_net_rm_p05_p95": [
+              975.82,
+              1876.07
+            ],
+            "budget_flash_vlm_net_rm_mean": 1379,
+            "budget_flash_vlm_net_usd_mean": 309.89,
+            "cloud_llm_wrapper_net_rm_mean": 1055.71,
+            "cloud_llm_wrapper_net_usd_mean": 237.24,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 402.1
+          },
+          "card_stripe_my": {
+            "gross_raised_rm_mean": 1454.24,
+            "gross_raised_usd_mean": 326.8,
+            "gateway_fees_rm_mean": 80.36,
+            "gateway_fees_usd_mean": 18.06,
+            "effective_fee_pct": 5.53,
+            "pawbridge_net_to_shelters_rm_mean": 1373.88,
+            "pawbridge_net_to_shelters_usd_mean": 308.74,
+            "pawbridge_net_rm_p05_p95": [
+              952.36,
+              1832.01
+            ],
+            "budget_flash_vlm_net_rm_mean": 1345.62,
+            "budget_flash_vlm_net_usd_mean": 302.39,
+            "cloud_llm_wrapper_net_rm_mean": 1022.33,
+            "cloud_llm_wrapper_net_usd_mean": 229.74,
+            "shelter_feed_days_funded_at_rm3_50_per_day": 392.5
+          }
+        }
+      }
+    },
+    "mau_scaling_curve": [
+      {
+        "mau": 100,
+        "monthly_listing_views": 450,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 5.13,
+        "budget_flash_vlm_hosting_and_inference_rm": 22.83,
+        "cloud_llm_hosting_and_inference_usd": 30.4,
+        "cloud_llm_hosting_and_inference_rm": 135.28,
+        "blended_net_funds_to_shelters_rm": 73.63,
+        "blended_net_funds_to_shelters_usd": 16.55
+      },
+      {
+        "mau": 500,
+        "monthly_listing_views": 2250,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 5.67,
+        "budget_flash_vlm_hosting_and_inference_rm": 25.23,
+        "cloud_llm_hosting_and_inference_usd": 52,
+        "cloud_llm_hosting_and_inference_rm": 231.4,
+        "blended_net_funds_to_shelters_rm": 368.13,
+        "blended_net_funds_to_shelters_usd": 82.73
+      },
+      {
+        "mau": 1000,
+        "monthly_listing_views": 4500,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 6.35,
+        "budget_flash_vlm_hosting_and_inference_rm": 28.26,
+        "cloud_llm_hosting_and_inference_usd": 79,
+        "cloud_llm_hosting_and_inference_rm": 351.55,
+        "blended_net_funds_to_shelters_rm": 736.26,
+        "blended_net_funds_to_shelters_usd": 165.45
+      },
+      {
+        "mau": 5000,
+        "monthly_listing_views": 22500,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 11.75,
+        "budget_flash_vlm_hosting_and_inference_rm": 52.29,
+        "cloud_llm_hosting_and_inference_usd": 295,
+        "cloud_llm_hosting_and_inference_rm": 1312.75,
+        "blended_net_funds_to_shelters_rm": 3681.3,
+        "blended_net_funds_to_shelters_usd": 827.26
+      },
+      {
+        "mau": 10000,
+        "monthly_listing_views": 45000,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 18.5,
+        "budget_flash_vlm_hosting_and_inference_rm": 82.33,
+        "cloud_llm_hosting_and_inference_usd": 565,
+        "cloud_llm_hosting_and_inference_rm": 2514.25,
+        "blended_net_funds_to_shelters_rm": 7362.61,
+        "blended_net_funds_to_shelters_usd": 1654.52
+      },
+      {
+        "mau": 25000,
+        "monthly_listing_views": 112500,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 38.75,
+        "budget_flash_vlm_hosting_and_inference_rm": 172.44,
+        "cloud_llm_hosting_and_inference_usd": 1375,
+        "cloud_llm_hosting_and_inference_rm": 6118.75,
+        "blended_net_funds_to_shelters_rm": 18406.51,
+        "blended_net_funds_to_shelters_usd": 4136.29
+      },
+      {
+        "mau": 50000,
+        "monthly_listing_views": 225000,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 72.5,
+        "budget_flash_vlm_hosting_and_inference_rm": 322.62,
+        "cloud_llm_hosting_and_inference_usd": 2725,
+        "cloud_llm_hosting_and_inference_rm": 12126.25,
+        "blended_net_funds_to_shelters_rm": 36813.03,
+        "blended_net_funds_to_shelters_usd": 8272.59
+      },
+      {
+        "mau": 100000,
+        "monthly_listing_views": 450000,
+        "pawbridge_hosting_and_inference_usd": 0,
+        "pawbridge_hosting_and_inference_rm": 0,
+        "budget_flash_vlm_hosting_and_inference_usd": 140,
+        "budget_flash_vlm_hosting_and_inference_rm": 623,
+        "cloud_llm_hosting_and_inference_usd": 5425,
+        "cloud_llm_hosting_and_inference_rm": 24141.25,
+        "blended_net_funds_to_shelters_rm": 73626.05,
+        "blended_net_funds_to_shelters_usd": 16545.18
+      }
+    ]
+  },
+  "pipeline_runtime_seconds": 468.31,
+  "js_parity_and_latency": {
+    "passed": true,
+    "n_profiles_tested": 220,
+    "n_numeric_fields_verified": 18822,
+    "max_abs_diff": 0,
+    "worst_field": "none",
+    "tolerance_threshold": 0.000001,
+    "js_tabular_4models_avg_ms": 0.1066,
+    "js_canvas_192x192_plus_4models_avg_ms": 0.5603,
+    "js_cohort_260_lazy_submodular_allocator": {
+      "n_listings": 260,
+      "n_candidate_items": 744,
+      "certified_q045_admitted_items": 85,
+      "certified_q045_selected_items": 76,
+      "certified_q045_pets_funded": 31,
+      "certified_q045_spent_rm": 3655,
+      "certified_q045_escrow_rm": 6345,
+      "certified_q045_p50_ms": 17.2997,
+      "certified_q045_p95_ms": 19.3778,
+      "full_q100_selected_items": 227,
+      "full_q100_pets_funded": 104,
+      "lazy_heap_evals": 985,
+      "naive_quadratic_evals": 143237,
+      "p50_ms": 17.4352,
+      "p95_ms": 19.9566,
+      "p99_ms": 21.9756,
+      "mean_ms": 17.5733
+    },
+    "latency_ceiling_ms": 20,
+    "directional_sanity": {
+      "sharp_bright_optical_score": 84.309174,
+      "dark_blurry_optical_score": 12.470269,
+      "healthy_puppy_p100d": 0.03779,
+      "injured_senior_p100d": 0.751878,
+      "healthy_puppy_conformal90_deficit_rm": 451.247206,
+      "injured_senior_conformal90_deficit_rm": 1102.5
+    }
+  }
+}

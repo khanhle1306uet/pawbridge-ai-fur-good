@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawBridge Malaysia — Shelter veterinary care-pool and widget</title>
+  <meta name="description" content="Client-side shelter veterinary deficit triage, 5-guardian circles, and one-line web component for Malaysian animal rescues." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./assets/pawbridge.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-identity">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <circle cx="10.5" cy="12.2" r="2.6" fill="currentColor"/>
+            <circle cx="16" cy="9.6" r="2.6" fill="currentColor"/>
+            <circle cx="21.5" cy="12.2" r="2.6" fill="currentColor"/>
+            <path d="M10.4 21.4c0-3 2.5-5.2 5.6-5.2s5.6 2.2 5.6 5.2c0 1.8-1.4 2.8-3.2 2.8-.9 0-1.6-.35-2.4-.35s-1.5.35-2.4.35c-1.8 0-3.2-1-3.2-2.8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">PawBridge</span>
+        <span class="brand-mode">Sandbox</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="PawBridge navigation">
+        <button type="button" class="nav-tab-btn active" role="tab" aria-selected="true" data-tab="care-pool" data-testid="tab-care-pool">Care pool</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="ml-lab" data-testid="tab-ml-lab">ML lab</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="twin-pet" data-testid="tab-twin-pet">Twin-pet pass</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="widget-sandbox" data-testid="tab-widget-sandbox">Widget</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="economics-shield" data-testid="tab-economics-shield">Economics</button>
+      </nav>
+
+      <div class="header-ledger">
+        <span class="header-ledger-primary" id="header-raised-val" data-testid="header-raised-val">RM 560 pool</span>
+        <span class="header-ledger-sep" aria-hidden="true">&middot;</span>
+        <span id="header-days-saved-val" data-testid="header-days-saved-val">RM 410 backed</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="app-view-root" data-testid="app-view-root"></main>
+
+  <div class="modal-backdrop" id="sandbox-checkout-modal" hidden></div>
+
+  <div class="toast-banner" id="app-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink-secondary);font-weight:500;">PawBridge Malaysia</strong> &middot; Zero-server rescue sponsorship prototype<br/>
+        Original documentary and studio visuals &middot; Zero external runtime requests (Rule 4b compliant)
+      </div>
+      <div style="text-align:right;">
+        Code: MIT &middot; Text and figures: CC BY 4.0 &middot; Sandbox DuitNow QR and ToyyibPay simulation<br/>
+        UI craft adapted from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/pawbridge-preload.js"></script>
+  <script type="module" src="./assets/pawbridge-app.js"></script>
+</body>
+</html>

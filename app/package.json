@@ -1,0 +1,13 @@
+{
+  "name": "pawbridge-ai-fur-good",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PawBridge — Zero-Cost AI Rescue Sponsorship, Care-Pool & 1-Line Shelter Widget for PetFinder.my",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:parity": "node scripts/test_parity.mjs"
+  }
+}

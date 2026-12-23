@@ -1,0 +1,181 @@
+{
+  "benchmark_protocol": "Playwright Chromium CDP Performance + Emulation.setCPUThrottlingRate",
+  "warmup_iterations": 35,
+  "measured_iterations_per_tier": 250,
+  "pow_iterations_per_tier": 30,
+  "environment": {
+    "os": "Windows 11 (AMD64)",
+    "chromium_version": "148.0.7778.96"
+  },
+  "bundle_footprint": {
+    "pawbridge_models_kb": 425.38,
+    "pawbridge_widget_kb": 20.45,
+    "total_static_dist_kb": 1375.94
+  },
+  "desktop_unthrottled_1440x900": {
+    "viewport": "1440x900",
+    "cpu_throttling_rate": "1x",
+    "js_heap_used_mb": 3.92,
+    "js_heap_total_mb": 14.59,
+    "tabular_mc_csw_ms": {
+      "n_runs": 250,
+      "mean_ms": 0.4376,
+      "std_ms": 1.0092,
+      "min_ms": 0.0,
+      "p50_ms": 0.2,
+      "p95_ms": 1.0,
+      "p99_ms": 2.2,
+      "max_ms": 11.2
+    },
+    "canvas_192x192_vision_ms": {
+      "n_runs": 250,
+      "mean_ms": 1.9552,
+      "std_ms": 0.8778,
+      "min_ms": 1.1,
+      "p50_ms": 1.7,
+      "p95_ms": 3.5,
+      "p99_ms": 5.5,
+      "max_ms": 8.7
+    },
+    "end_to_end_vision_plus_ml_ms": {
+      "n_runs": 250,
+      "mean_ms": 3.0496,
+      "std_ms": 1.1736,
+      "min_ms": 1.7,
+      "p50_ms": 2.7,
+      "p95_ms": 5.4,
+      "p99_ms": 6.6,
+      "max_ms": 8.2
+    },
+    "cohort_260_cluster_ltt_q045_ms": {
+      "n_runs": 50,
+      "mean_ms": 29.718,
+      "std_ms": 5.4324,
+      "min_ms": 18.8,
+      "p50_ms": 29.8,
+      "p95_ms": 39.1,
+      "p99_ms": 42.3,
+      "max_ms": 42.3,
+      "n_listings": 260,
+      "n_admitted_items": 614,
+      "n_selected_items": 302,
+      "n_pets_funded": 149,
+      "certified_threshold_lambda": 0.56,
+      "total_spent_rm": 10000,
+      "escrow_reserve_rm": 0,
+      "lazy_heap_evals": 1225,
+      "naive_quadratic_evals": 139977,
+      "lazy_speedup_x": 114.3
+    },
+    "cohort_260_lazy_submodular_ms": {
+      "n_runs": 50,
+      "mean_ms": 30.248,
+      "std_ms": 6.1422,
+      "min_ms": 19.3,
+      "p50_ms": 29.6,
+      "p95_ms": 40.4,
+      "p99_ms": 45.2,
+      "max_ms": 45.2,
+      "n_listings": 260,
+      "n_candidate_items": 884,
+      "n_selected_items": 306,
+      "n_pets_funded": 157,
+      "lazy_heap_evals": 1497,
+      "naive_quadratic_evals": 223839,
+      "lazy_speedup_x": 149.5
+    },
+    "sha256_pow_2zero_ms": {
+      "n_runs": 30,
+      "mean_ms": 5.64,
+      "std_ms": 6.0099,
+      "min_ms": 0.1,
+      "p50_ms": 3.2,
+      "p95_ms": 20.1,
+      "p99_ms": 22.6,
+      "max_ms": 22.6
+    }
+  },
+  "mobile_4x_cpu_throttled_390x844": {
+    "viewport": "390x844",
+    "cpu_throttling_rate": "4x",
+    "js_heap_used_mb": 7.58,
+    "js_heap_total_mb": 14.59,
+    "tabular_mc_csw_ms": {
+      "n_runs": 250,
+      "mean_ms": 5.1836,
+      "std_ms": 10.4985,
+      "min_ms": 0.7,
+      "p50_ms": 3.4,
+      "p95_ms": 11.8,
+      "p99_ms": 15.7,
+      "max_ms": 155.3
+    },
+    "canvas_192x192_vision_ms": {
+      "n_runs": 250,
+      "mean_ms": 24.3668,
+      "std_ms": 9.0284,
+      "min_ms": 8.5,
+      "p50_ms": 24.6,
+      "p95_ms": 37.4,
+      "p99_ms": 47.1,
+      "max_ms": 67.2
+    },
+    "end_to_end_vision_plus_ml_ms": {
+      "n_runs": 250,
+      "mean_ms": 39.406,
+      "std_ms": 13.9946,
+      "min_ms": 13.7,
+      "p50_ms": 39.8,
+      "p95_ms": 62.8,
+      "p99_ms": 68.5,
+      "max_ms": 114.4
+    },
+    "cohort_260_cluster_ltt_q045_ms": {
+      "n_runs": 50,
+      "mean_ms": 640.48,
+      "std_ms": 168.3699,
+      "min_ms": 139.5,
+      "p50_ms": 684.4,
+      "p95_ms": 844.6,
+      "p99_ms": 879.9,
+      "max_ms": 879.9,
+      "n_listings": 260,
+      "n_admitted_items": 614,
+      "n_selected_items": 302,
+      "n_pets_funded": 149,
+      "certified_threshold_lambda": 0.56,
+      "total_spent_rm": 10000,
+      "escrow_reserve_rm": 0,
+      "lazy_heap_evals": 1225,
+      "naive_quadratic_evals": 139977,
+      "lazy_speedup_x": 114.3
+    },
+    "cohort_260_lazy_submodular_ms": {
+      "n_runs": 50,
+      "mean_ms": 648.574,
+      "std_ms": 177.1235,
+      "min_ms": 141.3,
+      "p50_ms": 656.7,
+      "p95_ms": 921.8,
+      "p99_ms": 929.5,
+      "max_ms": 929.5,
+      "n_listings": 260,
+      "n_candidate_items": 884,
+      "n_selected_items": 306,
+      "n_pets_funded": 157,
+      "lazy_heap_evals": 1497,
+      "naive_quadratic_evals": 223839,
+      "lazy_speedup_x": 149.5
+    },
+    "sha256_pow_2zero_ms": {
+      "n_runs": 30,
+      "mean_ms": 58.83,
+      "std_ms": 58.1912,
+      "min_ms": 2.9,
+      "p50_ms": 30.9,
+      "p95_ms": 175.6,
+      "p99_ms": 189.4,
+      "max_ms": 189.4
+    }
+  }
+}
